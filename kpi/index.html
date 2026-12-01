@@ -77,11 +77,12 @@
   <!-- Top Corporate Header -->
   <header class="bg-colven-navy text-white border-b-4 border-colven-gold sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col gap-3.5">
-        <!-- Top Row: Title (Left) + Colven Logo (Top Right) -->
-        <div class="flex items-start sm:items-center justify-between gap-4">
-          <!-- Brand & Title -->
-          <div class="min-w-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Colven Corporate Logo (Top Left) -->
+          <img src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-11 w-auto object-contain shrink-0" width="445" height="214" />
+          <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
                 COLVEN BUSINESS &amp; CORP. — Dashboard de KPIs Económicos
@@ -94,13 +95,10 @@
               Subcuencas Barinas y Apure · Período Oct 2025 – Oct 2026 (Cierre validado: Octubre 2026)
             </p>
           </div>
-
-          <!-- Colven Corporate Logo (Top Right) -->
-          <img src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-12 w-auto object-contain shrink-0" width="445" height="214" />
         </div>
 
         <!-- Interactive Controls: Subcuenca Selector + CSV Export -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-white/10">
+        <div class="flex flex-wrap items-center gap-2.5">
           <div class="inline-flex rounded-xl bg-white/10 p-1 backdrop-blur-sm border border-white/10" role="group" aria-label="Selector de Subcuenca">
             <button type="button" data-subcuenca="consolidado" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm">
               Consolidado / Ambas
