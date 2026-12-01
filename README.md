@@ -74,11 +74,20 @@ La sección «Facturación» (`#facturacion`) calcula el precio por campo de los
   - Desde el tope en adelante se paga la participación económica de toda la producción.
   - Barinas: base 4.400 b/d, tope 9.200, participación 53 %. Apure: base 3.700, tope 8.800, participación 58 %.
 - Los meses se guardan con «Guardar» en la configuración del tablero (`fact`), para que todo el equipo vea las mismas cifras. Lo que se escribe queda como borrador en el dispositivo hasta guardar. Un mes nuevo empieza en blanco: solo trae el IPC del BLS y los factores de ponderación del mismo año (son anuales). Septiembre de 2026 trae los valores del Excel.
+- Las tablas «Precio por campo» y «Precio por mercado» se ordenan tocando el título de una columna (campo, crudo, barriles, precio, monto o cada mercado): primero de menor a mayor, luego de mayor a menor y una tercera vez vuelve al orden del contrato. El orden se aplica a las dos subcuencas a la vez; los totales quedan abajo.
 - «Exportar Excel» (junto a «Guardar») descarga el cálculo completo del mes que se está viendo: Resumen (total, subcuencas, IPC y ACC), Precio por campo, Barriles a pagar (cada paso con el tope y la base), Precio por mercado (marcador, K, AGA, ACC, ponderación y aporte) y Datos (todas las premisas). Son números, no texto; si hay cambios sin guardar, el Resumen lo dice.
 - «Cómo se calcula»: al elegir un campo (o tocar su fila en «Precio por campo»), muestra su fórmula con los números del mes: barriles a pagar según el acta y el tope, precio en cada mercado (marcador + K + AGA − ACC) por su factor de ponderación, el ACC con el IPC, y el monto. Cada número con borde punteado lleva a la casilla de donde sale; si falta un dato, dice «falta».
 - Documentos del mes (Factor K, Marcadores internacionales, Factor AGA, Acta de fiscalización): los documentos se suben en Documentos, no en Facturación. «Vincular» elige uno que ya está en Documentos y lo agrega como acceso directo en Documentos › Facturación › <mes> › <tipo>, sin copiarlo; quitarlo solo quita el vínculo. Los documentos no llenan las cifras solos.
 - Marcadores desde el Excel de Platts: en «Marcadores internacionales», «Vincular» solo muestra archivos de Excel. Al vincular la exportación de Platts (hojas DIARIO y MENSUAL, con bloques MARS, BRENT, DUBAI y OMAN de FECHA/CLOSE/HIGH/LOW), el tablero la lee en el navegador y pone en el mes el promedio del CLOSE diario de ese mes, a 4 decimales, comparado con la hoja MENSUAL. «Leer del Excel» la vuelve a leer. Si el Excel es de otro mes, lo dice y no llena nada.
 - Llenar las cifras con Claude (con la cuenta de Claude de cada persona, sin costo aparte): «Copiar instrucciones» en el tipo copia un mensaje para ese tipo y ese mes; se pega en Claude junto con el documento, y la respuesta de Claude (un JSON) se pega en «Pegar valores». Del acta se toman la producción del mes (bls/mes) y el °API de cada campo. El IPC del ACC no necesita documento: se trae solo del BLS. Cada número entra a su casilla del mes como borrador, en amarillo, con la nota de Claude; nada se guarda hasta «Guardar», y «Descartar» lo quita. Una respuesta de otro mes se rechaza. Funciona también con documentos escaneados, porque los lee Claude.
+
+## KPI
+
+La sección «KPI» (`#kpi`) muestra el Dashboard de KPIs Económicos de COLVEN Business & Corp. (Subcuencas Barinas y Apure, período Oct 2025 – Oct 2026, cierre validado: Octubre 2026), ubicado en `kpi/index.html` e integrado en el tablero con `kpi/kpi.css`.
+
+- Selector interactivo por subcuenca (`Consolidado / Ambas`, `CPPH Barinas`, `CPPH Apure`) que actualiza las 4 tarjetas ejecutivas (Lifting Cost, CAPEX por barril, Breakeven y Precio de Facturación) y los gráficos.
+- 4 gráficos interactivos con Chart.js: Lifting Cost mensual vs. referencias PDVSA, CAPEX por barril, Breakeven vs. Precio de Facturación (con puente Sep → Oct), y Precios de Facturación vs. marcadores PLATTS.
+- Tabla mensual detallada (Ene 2026 – Oct 2026) con márgenes unitarios y exportación a CSV, además de opciones para imprimir o abrir el tablero en una pestaña nueva.
 
 ## Opciones y tema
 

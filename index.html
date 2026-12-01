@@ -1079,7 +1079,7 @@ body.dragging-card .lane { box-shadow: inset 0 4px 0 var(--lane-c, transparent),
 @media (max-width: 680px) {
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
   .viewswitch, .fab { display: none !important; }
-  .bnav { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; position: fixed; left: 0; right: 0; bottom: 0; z-index: 18; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 24px rgba(18,26,65,.08); }
+  .bnav { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; position: fixed; left: 0; right: 0; bottom: 0; z-index: 18; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 24px rgba(18,26,65,.08); }
   .bnav button { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; font-size: 11.5px; font-weight: 700; color: var(--muted); border-radius: 12px; transition: color .15s; }
   .bnav button .ico { width: 22px; height: 22px; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
   .bnav button[aria-current="page"] { color: var(--ink); }
@@ -1399,6 +1399,13 @@ body.dragging-card .lane { box-shadow: inset 0 4px 0 var(--lane-c, transparent),
 .fx-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .fx-tbl th { text-align: right; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .fx-tbl th:first-child, .fx-tbl td:first-child { text-align: left; }
+/* result tables: each heading sorts by its column (up, down, back to the contract's order) */
+.fx-tbl th .fx-sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; border-radius: 3px; }
+.fx-tbl th .fx-sort:hover { color: var(--ink); }
+.fx-tbl th .fx-sort:focus-visible { outline: 2px solid var(--accent, var(--ink)); outline-offset: 2px; }
+.fx-tbl th .fx-sort i { font-style: normal; font-size: 9px; width: 8px; opacity: .35; }
+.fx-tbl th[aria-sort] .fx-sort { color: var(--ink); }
+.fx-tbl th[aria-sort] .fx-sort i { opacity: 1; }
 .fx-tbl td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fx-tbl tr:last-child td { border-bottom: none; }
 .fx-tbl tfoot td { font-weight: 800; border-top: 1px solid var(--line-strong); border-bottom: none; }
@@ -1727,15 +1734,16 @@ button.dcrumb:hover { background: var(--lane); color: var(--ink); }
   .dtray { left: 12px; right: 12px; width: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
   .docs.dropping .ddrop-msg { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
   .dclear { margin-left: 0; }
-  /* five sections in the bottom bar; + floats above it on the right */
+  /* six sections in the bottom bar; + floats above it on the right */
   body { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
-  .bnav { grid-template-columns: repeat(5, 1fr); }
-  .bnav button { font-size: 11px; letter-spacing: 0; }
+  .bnav { grid-template-columns: repeat(6, 1fr); padding-left: 2px; padding-right: 2px; }
+  .bnav button { font-size: 10.5px; letter-spacing: -.01em; padding-left: 0; padding-right: 0; min-width: 0; }
   .bnav .bnav-add { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); margin: 0; z-index: 19; width: 58px; height: 58px; }
   .add-menu { left: auto; right: 16px; transform: none; bottom: calc(148px + env(safe-area-inset-bottom, 0px)); transform-origin: bottom right; animation: menuin3 .2s cubic-bezier(.2,.8,.2,1); }
   @keyframes menuin3 { from { opacity: 0; transform: translateY(10px) scale(.96); } }
   .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 360px) { .bnav button { font-size: 9.5px; } }
 /* ================= Documentos, explorer layer: side pane, shortcuts, selection, motion ================= */
 .dlayout { display: block; }
 .dmain { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 52vh; padding-bottom: 24px; }
@@ -2227,6 +2235,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
 @media (max-width: 1180px) { .wg.w-chain { grid-column: 1 / -1; } }
 </style>
 <link rel="stylesheet" href="designs.css?v=16">
+<link rel="stylesheet" href="kpi/kpi.css?v=7">
 <script src="design.js?v=1"></script>
 </head>
 <body>
@@ -2257,6 +2266,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     <button type="button" data-v="board"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="9.75" y="4" width="4.5" height="11" rx="1.5"/><rect x="16" y="4" width="4.5" height="13" rx="1.5"/></svg>Tablero</button>
     <button type="button" data-v="cal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
     <button type="button" data-v="fact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>Facturación</button>
+    <button type="button" data-v="kpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 9 11.5l4 4 7.5-8"/><path d="M15 7.5h5.5V13"/></svg>KPI</button>
     <button type="button" data-v="docs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2.2h6.8a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/></svg>Documentos</button>
   </nav>
   <button type="button" class="side-add" id="sideAdd"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva tarea</button>
@@ -2307,6 +2317,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
       <button type="button" id="viewBoard" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="9.75" y="4" width="4.5" height="11" rx="1.5"/><rect x="16" y="4" width="4.5" height="13" rx="1.5"/></svg>Tablero</button>
       <button type="button" id="viewCal" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
       <button type="button" id="viewFact" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>Facturación</button>
+      <button type="button" id="viewKpi" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 9 11.5l4 4 7.5-8"/><path d="M15 7.5h5.5V13"/></svg>KPI</button>
       <button type="button" id="viewDocs" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2.2h6.8a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/></svg>Documentos</button>
     </div>
     <div class="search">
@@ -2326,6 +2337,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
   <section class="cal" id="cal" aria-label="Calendario de entregas" hidden></section>
   <section class="docs" id="docs" aria-label="Documentos" hidden></section>
   <section class="fact" id="fact" aria-label="Facturación" hidden></section>
+  <section class="kpi" id="kpi" aria-label="KPI" hidden></section>
 
   <p class="session-line"><button class="linkbtn" id="logoutBtn" type="button" hidden>Cerrar sesión en este dispositivo</button></p>
 </div>
@@ -2337,6 +2349,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
   <button type="button" class="bnav-add" id="bnavAdd" aria-label="Agregar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" data-v="cal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span></button>
   <button type="button" data-v="fact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Facturación</span></button>
+  <button type="button" data-v="kpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 9 11.5l4 4 7.5-8"/><path d="M15 7.5h5.5V13"/></svg><span>KPI</span></button>
   <button type="button" data-v="docs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2.2h6.8a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/></svg><span>Documentos</span></button>
 </nav>
 <div id="panelRoot"></div>
@@ -2835,13 +2848,14 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     renderDocs();
     renderHome();
     renderFact();
+    renderKpi();
   }
 
   function renderHero() {
     $("boardName").textContent = viewTitle();
     var now = new Date();
     var eb = $("today"); eb.textContent = "";
-    var sec = { home: "Inicio", board: "Tablero", cal: "Calendario", docs: "Documentos", fact: "Facturación" }[state.view] || "";
+    var sec = { home: "Inicio", board: "Tablero", cal: "Calendario", docs: "Documentos", fact: "Facturación", kpi: "KPI" }[state.view] || "";
     eb.appendChild(el("span", "eb-sec", sec));
     eb.appendChild(el("span", "eb-date", WD_LONG[now.getDay()] + " " + now.getDate() + " de " + MONTHS_LONG[now.getMonth()]));
     $("addBtn").hidden = !state.canWrite;
@@ -4256,7 +4270,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
   function renderLabelBar() {
     var bar = $("labelBar");
     if (!bar) return;
-    var place = state.view !== "home" && state.view !== "docs" && state.view !== "fact" && state.db && state.loaded;
+    var place = state.view !== "home" && state.view !== "docs" && state.view !== "fact" && state.view !== "kpi" && state.db && state.loaded;
     var show = !!(place && state.labels.length);
     var lb = $("labelsBtn");
     if (lb) lb.hidden = !(place && !state.labels.length && state.canWrite);
@@ -4489,7 +4503,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
 
   /* ---------- home (Inicio): the most important things from every part of the page ---------- */
   state.recentLog = [];
-  var VIEW_TITLES = { board: "Tablero de tareas", cal: "Calendario", docs: "Documentos", fact: "Facturación" };
+  var VIEW_TITLES = { board: "Tablero de tareas", cal: "Calendario", docs: "Documentos", fact: "Facturación", kpi: "Indicadores clave" };
   function greetingWord() { var h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
   function viewTitle() {
     if (state.view !== "home") return VIEW_TITLES[state.view] || "Tablero de tareas";
@@ -5234,7 +5248,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
       if (!qq) {
         [["home", "Ir a Inicio", function () { setView("home"); }], ["move", "Ir al Tablero", function () { setView("board"); }],
          ["cal", "Ir al Calendario", function () { setView("cal"); }],
-         ["folder", "Ir a Documentos", function () { setView("docs"); }], ["receipt", "Ir a Facturación", function () { setView("fact"); }]].forEach(function (x) { out.push({ group: "Ir a", ic: x[0], title: x[1], run: x[2] }); });
+         ["folder", "Ir a Documentos", function () { setView("docs"); }], ["receipt", "Ir a Facturación", function () { setView("fact"); }], ["trend", "Ir a KPI", function () { setView("kpi"); }]].forEach(function (x) { out.push({ group: "Ir a", ic: x[0], title: x[1], run: x[2] }); });
         if (state.canWrite) {
           [["plus", "Nueva tarea", function () { openEditor(null); }], ["users", "Nueva reunión", function () { openMeeting(null, { date: todayStr() }); }],
            ["flag", "Nuevo evento", function () { openMeeting(null, { kind: "event", date: todayStr() }); }], ["archive", "Archivo y papelera", function () { openArchive(); }],
@@ -8051,7 +8065,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
       sinco3: { vol: 8604, api: 18.6 }, guafita: { vol: 130160, api: 28.8 }, lavictoria: { vol: 59189, api: 31.2 } }
   } };
   var FX_CPI_STORE = "tb-cpi";
-  var fxb = { ym: "", drafts: {}, saving: false, cpi: null, cpiBusy: false, cpiErr: "", upd: [], auto: {}, notes: {} };
+  var fxb = { ym: "", drafts: {}, saving: false, cpi: null, cpiBusy: false, cpiErr: "", upd: [], auto: {}, notes: {}, sortRes: { col: -1, dir: 0 }, sortMkt: { col: -1, dir: 0 } };
   try { fxb.cpi = JSON.parse(localStorage.getItem(FX_CPI_STORE) || "null"); } catch (e) { fxb.cpi = null; }
 
   function fxSaved() { var s = state.settingsRaw && state.settingsRaw.fact; return s && typeof s === "object" ? s : {}; }
@@ -8186,6 +8200,45 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     th.appendChild(tr); t.appendChild(th);
     var tb = el("tbody"); t.appendChild(tb);
     return { t: t, body: tb };
+  }
+  /* a table whose headings sort its rows: st holds { col, dir } (shared by tables with the same columns); a third click goes back to
+     the contract's order. The rows are drawn by fxSorted in the table's update. */
+  function fxSortHead(T, st, label) {
+    var ths = T.t.querySelectorAll("thead th");
+    Array.prototype.forEach.call(ths, function (th, i) {
+      var name = th.textContent, b = el("button", "fx-sort"); b.type = "button";
+      b.appendChild(el("span", null, name)); b.appendChild(el("i"));
+      b.title = "Ordenar por " + name.toLowerCase();
+      b.onclick = function () {
+        if (st.col !== i) { st.col = i; st.dir = 1; } else if (st.dir === 1) st.dir = -1; else { st.col = -1; st.dir = 0; }
+        fxRefresh();
+        var again = T.t.querySelectorAll("thead .fx-sort")[i]; if (again) again.focus();
+      };
+      th.textContent = ""; th.appendChild(b);
+    });
+    T.sortMarks = function () {
+      Array.prototype.forEach.call(ths, function (th, i) {
+        var on = st.col === i, mark = th.querySelector("i");
+        if (on) th.setAttribute("aria-sort", st.dir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+        if (mark) mark.textContent = on ? (st.dir > 0 ? "▲" : "▼") : "↕";
+      });
+      T.t.setAttribute("aria-label", label + (st.col >= 0 ? " · ordenada" : ""));
+    };
+  }
+  /* rows in the order chosen: numbers by value, text alphabetically; empty values last either way */
+  function fxSorted(rows, st, keys) {
+    var out = rows.slice();
+    if (!(st.col >= 0) || !keys[st.col]) return out;
+    var key = keys[st.col];
+    var idx = out.map(function (r, i) { return i; });
+    idx.sort(function (a, b) {
+      var x = key(rows[a]), y = key(rows[b]);
+      var nx = x == null || x === "" || (typeof x === "number" && !isFinite(x)), ny = y == null || y === "" || (typeof y === "number" && !isFinite(y));
+      if (nx || ny) return nx === ny ? a - b : nx ? 1 : -1;
+      var c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "es", { sensitivity: "base", numeric: true });
+      return c ? c * st.dir : a - b;
+    });
+    return idx.map(function (i) { return rows[i]; });
   }
   function fxScroll(node) { var d = el("div", "fx-scroll"); d.appendChild(node); return d; }
   /* recompute and refresh every figure that depends on the inputs */
@@ -8814,15 +8867,18 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     FX_SUBS.forEach(function (s, i) {
       var c = fxCard("Precio por campo · " + s.name, "receipt", null, "fx-res");
       var T = fxTable(["Campo", "Crudo", "Bls a pagar", "Precio $/bl", "Monto $"]);
+      fxSortHead(T, fxb.sortRes, "Precio por campo · " + s.name);
       var foot = el("tfoot"); T.t.appendChild(foot); T.t.classList.add("fx-sum");
       c.appendChild(fxScroll(T.t));
       var more = el("details", "fx-more"); more.appendChild(el("summary", null, "Precio por mercado (después del ACC)"));
       var D = fxTable(["Campo", "Golfo", "Caribe", "Europa", "Asia"]); more.appendChild(fxScroll(D.t));
+      fxSortHead(D, fxb.sortMkt, "Precio por mercado · " + s.name);
       c.appendChild(more);
       fxb.upd.push(function (M, R) {
         var x = R.subs[i];
         T.body.textContent = ""; foot.textContent = ""; D.body.textContent = "";
-        x.rows.forEach(function (r) {
+        T.sortMarks(); D.sortMarks();
+        fxSorted(x.rows, fxb.sortRes, [function (r) { return r.name; }, function (r) { return r.crude || ""; }, function (r) { return r.paid; }, function (r) { return r.price; }, function (r) { return r.amount; }]).forEach(function (r) {
           var tr = el("tr", "fx-pick" + (fxb.sel === r.id ? " on" : ""));
           tr.tabIndex = 0; tr.title = "Ver cómo se calcula";
           tr.onclick = function () { fxPickField(r.id, true); };
@@ -8833,6 +8889,9 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
           tr.appendChild(el("td", null, fxNum(r.price, 4)));
           var am = el("td"); am.appendChild(el("b", null, fxNum(r.amount, 2))); tr.appendChild(am);
           T.body.appendChild(tr);
+        });
+        var mk = function (q) { return function (r) { return r.pr ? r.pr[q] : null; }; };
+        fxSorted(x.rows, fxb.sortMkt, [function (r) { return r.name; }, mk(0), mk(1), mk(2), mk(3)]).forEach(function (r) {
           var dr = el("tr"); dr.appendChild(el("td", null, r.name));
           for (var k = 0; k < 4; k++) dr.appendChild(el("td", null, r.pr ? fxNum(r.pr[k], 4) : "–"));
           D.body.appendChild(dr);
@@ -8956,7 +9015,79 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
   }
 
   /* ---------- calendar view ---------- */
-  var VIEW_HASH = { home: "inicio", board: "tablero", cal: "calendario", docs: "documentos", fact: "facturacion" };
+/* ---------- KPI: Dashboard de KPIs Económicos (kpi/index.html) ---------- */
+  var KPI_URL = "kpi/index.html?v=1";
+  var kpb = { ro: null, mo: null, frame: null };
+  function kpiFit(frame) {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement ? doc.documentElement.scrollHeight : 0, 820);
+      frame.style.height = h + "px";
+    } catch (e) {}
+  }
+  function kpiPrint() {
+    if (kpb.frame && kpb.frame.contentWindow) {
+      try { kpb.frame.contentWindow.focus(); kpb.frame.contentWindow.print(); return; } catch (e) {}
+    }
+    document.body.classList.add("kpi-print");
+    var done = function () { document.body.classList.remove("kpi-print"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  }
+  function renderKpi(force) {
+    var box = $("kpi");
+    if (!box || state.view !== "kpi") return;
+    if (!force && box.dataset.ready === "1" && kpb.frame && kpb.frame.isConnected) {
+      kpiFit(kpb.frame);
+      return;
+    }
+    box.dataset.ready = "1";
+    if (kpb.ro) { kpb.ro.disconnect(); kpb.ro = null; }
+    if (kpb.mo) { kpb.mo.disconnect(); kpb.mo = null; }
+    box.textContent = "";
+
+    var hd = el("div", "kpi-head"), sr = el("div", "kpi-src"), tx = el("span");
+    sr.appendChild(icon("trend"));
+    tx.appendChild(el("b", null, "Dashboard de KPIs Económicos"));
+    tx.appendChild(document.createTextNode(" · Subcuencas Barinas y Apure · Cierre validado: Octubre 2026"));
+    sr.appendChild(tx);
+    hd.appendChild(sr);
+
+    var acts = el("div", "kpi-acts");
+    var pr = btn("Imprimir o PDF", "small", "download"); pr.title = "Imprimir el tablero o guardarlo como PDF"; pr.onclick = kpiPrint;
+    var ex = el("a", "btn small", "Abrir en pestaña nueva"); ex.href = KPI_URL; ex.target = "_blank"; ex.rel = "noopener";
+    acts.appendChild(pr);
+    acts.appendChild(ex);
+    hd.appendChild(acts);
+    box.appendChild(hd);
+
+    var wrap = el("div", "kpi-frame-wrap");
+    var frame = el("iframe", "kpi-frame");
+    frame.src = KPI_URL;
+    frame.title = "COLVEN BUSINESS & CORP. — Dashboard de KPIs Económicos";
+    frame.onload = function () {
+      kpiFit(frame);
+      setTimeout(function () { kpiFit(frame); }, 350);
+      setTimeout(function () { kpiFit(frame); }, 1000);
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.body) {
+          if (window.ResizeObserver) {
+            kpb.ro = new ResizeObserver(function () { kpiFit(frame); });
+            kpb.ro.observe(doc.body);
+          }
+          kpb.mo = new MutationObserver(function () { kpiFit(frame); });
+          kpb.mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
+        }
+      } catch (e) {}
+    };
+    kpb.frame = frame;
+    wrap.appendChild(frame);
+    box.appendChild(wrap);
+  }
+
+  var VIEW_HASH = { home: "inicio", board: "tablero", cal: "calendario", docs: "documentos", fact: "facturacion", kpi: "kpi" };
   function viewFromHash() {
     var h = String(location.hash || "").replace(/^#/, "").split("/")[0];
     for (var k in VIEW_HASH) if (VIEW_HASH[k] === h) return k;
@@ -9019,13 +9150,15 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     $("home").hidden = v !== "home";
     $("archiveBtn").hidden = v !== "board" || !state.db;
     $("viewHome").setAttribute("aria-selected", String(v === "home"));
-    document.querySelector(".toolbar .search").hidden = v === "home" || v === "fact";
+    document.querySelector(".toolbar .search").hidden = v === "home" || v === "fact" || v === "kpi";
     $("board").hidden = v !== "board";
     $("tabs").hidden = v !== "board";
     $("cal").hidden = v !== "cal";
     $("docs").hidden = v !== "docs";
     $("fact").hidden = v !== "fact";
     $("viewFact").setAttribute("aria-selected", String(v === "fact"));
+    $("kpi").hidden = v !== "kpi";
+    $("viewKpi").setAttribute("aria-selected", String(v === "kpi"));
     $("viewDocs").setAttribute("aria-selected", String(v === "docs"));
     $("viewBoard").setAttribute("aria-selected", String(v === "board"));
     $("viewCal").setAttribute("aria-selected", String(v === "cal"));
@@ -9043,7 +9176,8 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     board: "<kbd>N</kbd> nueva tarea · <kbd>/</kbd> buscar",
     cal: "<kbd>R</kbd> nueva reunión",
     docs: "<kbd>N</kbd> nueva carpeta · <kbd>U</kbd> subir archivos",
-    fact: ""
+    fact: "",
+    kpi: ""
   };
   function setView(v) {
     state.view = v;
@@ -9051,7 +9185,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
     var hv = v === "docs" ? docsHash() : VIEW_HASH[v];
     try { if (location.hash.replace(/^#/, "") !== hv) history.replaceState(null, "", "#" + hv); } catch (e) {}
     calDir = 0;
-    var paint = function () { renderHero(); renderLabelBar(); renderHome(); renderBoard(); renderCal(); renderDocs(); renderFact(); };
+    var paint = function () { renderHero(); renderLabelBar(); renderHome(); renderBoard(); renderCal(); renderDocs(); renderFact(); renderKpi(); };
     if (document.startViewTransition && !reduced() && state.loaded) { try { document.startViewTransition(paint); } catch (e) { paint(); } }
     else paint();
     if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: "auto" });
@@ -10210,6 +10344,7 @@ body.has-selbar .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
   $("viewCal").onclick = function () { setView("cal"); };
   $("viewDocs").onclick = function () { setView("docs"); };
   $("viewFact").onclick = function () { setView("fact"); };
+  $("viewKpi").onclick = function () { setView("kpi"); };
   Array.prototype.forEach.call(document.querySelectorAll("#bnav [data-v], #side [data-v]"), function (b) { b.onclick = function () { setView(b.dataset.v); }; });
   $("sideAdd").onclick = function () { $("addBtn").click(); };
   $("labelsBtn").onclick = function () { openLabels(); };
