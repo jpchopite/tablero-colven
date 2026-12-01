@@ -1,17 +1,18 @@
 /* KPI de Colven: contenedor integrado para el Dashboard de KPIs Económicos (kpi/index.html). */
-.kpi { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.kpi { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; }
 .kpi-src { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--muted); font-size: 13.5px; }
 .kpi-src .ico { width: 18px; height: 18px; flex: none; color: var(--ink); }
 .kpi-src b { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
 .kpi-src span { min-width: 0; }
 .kpi-acts { display: flex; gap: 8px; flex-wrap: wrap; }
-.kpi-frame-wrap { width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #F8FAFC; box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 27, 61, .06)); }
-.kpi-frame { display: block; width: 100%; min-height: 820px; border: 0; background: #F8FAFC; }
+.kpi-frame-wrap { width: 100%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #F1F5F9; box-shadow: 0 4px 18px -4px rgba(15, 27, 61, .08); }
+.kpi-frame { display: block; width: 100%; min-height: 920px; border: 0; background: #F1F5F9; }
 .kpi-wait { color: var(--muted); padding: 30px 4px; margin: 0; }
 
 @media (max-width: 680px) {
   .kpi-head { flex-direction: column; align-items: stretch; }
+  .kpi-frame-wrap { border-radius: 12px; }
 }
 
 @media print {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COLVEN BUSINESS & CORP. — Dashboard de KPIs Económicos</title>
+  <title>COLVEN BUSINESS &amp; CORP. — Dashboard de KPIs Económicos</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,18 +27,20 @@
           colors: {
             colven: {
               navy: '#0F1B3D',
-              navyLight: '#1A2B5E',
+              navyDeep: '#0A132C',
+              navyLight: '#1E346E',
               gold: '#C89B3C',
               amber: '#F5CE52',
-              slateBg: '#F8FAFC',
+              slateBg: '#F1F5F9',
               slateMuted: '#64748B',
               emerald: '#059669',
               crimson: '#DC2626',
             },
           },
           boxShadow: {
-            card: '0 1px 3px 0 rgba(15, 27, 61, 0.06), 0 1px 2px -1px rgba(15, 27, 61, 0.04)',
-            cardHover: '0 10px 25px -5px rgba(15, 27, 61, 0.08), 0 4px 10px -6px rgba(15, 27, 61, 0.05)',
+            card: '0 1px 2px rgba(15, 27, 61, 0.05), 0 4px 12px -2px rgba(15, 27, 61, 0.04)',
+            cardHover: '0 12px 28px -6px rgba(15, 27, 61, 0.10), 0 4px 12px -4px rgba(15, 27, 61, 0.06)',
+            header: '0 8px 24px -6px rgba(10, 19, 44, 0.28)',
           },
         },
       },
@@ -46,27 +48,42 @@
   </script>
 
   <style>
+    body {
+      background-color: #F1F5F9;
+      background-image: radial-gradient(circle at 12% 0%, rgba(200, 155, 60, 0.07), transparent 36%),
+                        radial-gradient(circle at 88% 4%, rgba(15, 27, 61, 0.05), transparent 34%);
+    }
+    .header-glow {
+      background-color: #0F1B3D;
+      background-image:
+        radial-gradient(circle at 92% -10%, rgba(245, 206, 82, 0.18), transparent 42%),
+        linear-gradient(135deg, #0A132C 0%, #0F1B3D 55%, #162652 100%);
+    }
     /* Subtle scrollbar refinement for executive tables */
     ::-webkit-scrollbar {
       height: 8px;
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #F1F5F9;
+      background: #E2E8F0;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
+      background: #94A3B8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+      background: #64748B;
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
     }
   </style>
 </head>
-<body class="bg-colven-slateBg text-slate-800 font-sans antialiased selection:bg-colven-gold/20 selection:text-colven-navy">
+<body class="text-slate-800 font-sans antialiased selection:bg-colven-gold/20 selection:text-colven-navy">
 
-  <!-- Toast Notification (replaces alert()) -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl bg-colven-navy px-4 py-3 text-sm font-medium text-white shadow-xl border border-colven-gold/40 transition-all duration-300">
     <svg class="h-4 w-4 text-colven-amber shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -75,43 +92,52 @@
   </div>
 
   <!-- Top Corporate Header -->
-  <header class="bg-colven-navy text-white border-b-4 border-colven-gold sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Brand & Title -->
-        <div class="flex items-start sm:items-center gap-3.5">
-          <!-- Colven Corporate Logo (Top Left) -->
-          <img src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-11 w-auto object-contain shrink-0" width="445" height="214" />
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
-                COLVEN BUSINESS &amp; CORP. — Dashboard de KPIs Económicos
-              </h1>
-              <span class="inline-flex items-center rounded-full bg-colven-gold/20 border border-colven-gold/40 px-2.5 py-0.5 text-[11px] font-semibold text-colven-amber uppercase tracking-wider">
-                Dirección de Finanzas
-              </span>
+  <header class="header-glow text-white border-b-[3px] border-colven-gold sticky top-0 z-30 shadow-header">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 py-4 sm:py-5">
+      <div class="flex flex-col gap-4">
+        <!-- Row 1: Logo (Top Left) + Title + Validated Status Pill -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-4 min-w-0">
+            <!-- Colven Corporate Logo (Top Left) -->
+            <img src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-12 w-auto object-contain shrink-0" width="445" height="214" />
+            <div class="hidden sm:block h-9 w-px bg-white/15 shrink-0" aria-hidden="true"></div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
+                  Dashboard de KPIs Económicos
+                </h1>
+                <span class="inline-flex items-center rounded-full bg-colven-gold/20 border border-colven-gold/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-colven-amber uppercase tracking-wider">
+                  Dirección de Finanzas
+                </span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-slate-300/90 mt-0.5 truncate">
+                Subcuencas Barinas y Apure · Período Oct 2025 – Oct 2026
+              </p>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Subcuencas Barinas y Apure · Período Oct 2025 – Oct 2026 (Cierre validado: Octubre 2026)
-            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 self-start sm:self-center rounded-full bg-white/[0.07] border border-white/15 px-3 py-1.5 text-xs text-slate-200 shrink-0">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+            <span class="text-slate-300">Cierre validado:</span>
+            <strong class="font-semibold text-white">Octubre 2026</strong>
           </div>
         </div>
 
-        <!-- Interactive Controls: Subcuenca Selector + CSV Export -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="inline-flex rounded-xl bg-white/10 p-1 backdrop-blur-sm border border-white/10" role="group" aria-label="Selector de Subcuenca">
-            <button type="button" data-subcuenca="consolidado" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm">
+        <!-- Row 2: Interactive Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/10">
+          <div class="inline-flex rounded-xl bg-white/[0.08] p-1 backdrop-blur-sm border border-white/10" role="group" aria-label="Selector de Subcuenca">
+            <button type="button" data-subcuenca="consolidado" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm">
               Consolidado / Ambas
             </button>
-            <button type="button" data-subcuenca="barinas" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-200 hover:text-white">
+            <button type="button" data-subcuenca="barinas" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 text-slate-200 hover:text-white">
               CPPH Barinas
             </button>
-            <button type="button" data-subcuenca="apure" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-200 hover:text-white">
+            <button type="button" data-subcuenca="apure" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 text-slate-200 hover:text-white">
               CPPH Apure
             </button>
           </div>
 
-          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition-all duration-200">
+          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 px-4 py-2 text-xs sm:text-[13px] font-semibold text-white transition-all duration-200">
             <svg class="h-4 w-4 text-colven-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
             </svg>
@@ -123,193 +149,214 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main class="max-w-[1380px] mx-auto px-5 sm:px-8 py-7 sm:py-9 space-y-8">
 
     <!-- TOP ROW: 4 Executive KPI Cards -->
     <section aria-label="Indicadores Clave de Desempeño Octubre 2026">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-colven-slateMuted">
-          Resumen Ejecutivo · Octubre 2026 vs. Septiembre 2026 (Validado)
-        </h2>
-        <span id="activeScopeBadge" class="text-xs font-semibold text-colven-navy bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 rounded-full">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="h-4 w-1 rounded-full bg-colven-gold"></span>
+          <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+            Resumen Ejecutivo · Octubre 2026 vs. Septiembre 2026
+          </h2>
+        </div>
+        <span id="activeScopeBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-colven-navy bg-white border border-slate-200/90 shadow-sm px-3 py-1 rounded-full">
           Vista: Consolidado / Ambas
         </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         <!-- Card 1: Lifting Cost -->
-        <article id="kpi-lifting" class="bg-white rounded-2xl p-5 shadow-card hover:shadow-cardHover transition-shadow border border-slate-200/80 border-t-4 border-t-colven-navy flex flex-col justify-between">
+        <article id="kpi-lifting" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navy min-h-[204px] flex flex-col justify-between">
           <!-- Populated dynamically by JS -->
         </article>
 
         <!-- Card 2: CAPEX por Barril -->
-        <article id="kpi-capex" class="bg-white rounded-2xl p-5 shadow-card hover:shadow-cardHover transition-shadow border border-slate-200/80 border-t-4 border-t-colven-gold flex flex-col justify-between">
+        <article id="kpi-capex" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-gold min-h-[204px] flex flex-col justify-between">
           <!-- Populated dynamically by JS -->
         </article>
 
         <!-- Card 3: Breakeven (Punto de Equilibrio) -->
-        <article id="kpi-breakeven" class="bg-white rounded-2xl p-5 shadow-card hover:shadow-cardHover transition-shadow border border-slate-200/80 border-t-4 border-t-colven-navyLight flex flex-col justify-between">
+        <article id="kpi-breakeven" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navyLight min-h-[204px] flex flex-col justify-between">
           <!-- Populated dynamically by JS -->
         </article>
 
         <!-- Card 4: Precio de Facturación -->
-        <article id="kpi-precio" class="bg-white rounded-2xl p-5 shadow-card hover:shadow-cardHover transition-shadow border border-slate-200/80 border-t-4 border-t-colven-amber flex flex-col justify-between">
+        <article id="kpi-precio" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-amber min-h-[204px] flex flex-col justify-between">
           <!-- Populated dynamically by JS -->
         </article>
       </div>
     </section>
 
     <!-- MAIN GRID: 4 Interactive Chart Cards (2x2) -->
-    <section aria-label="Gráficos de Evolución Económica" class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+    <section aria-label="Gráficos de Evolución Económica">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="h-4 w-1 rounded-full bg-colven-navy"></span>
+        <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+          Evolución de Costos, Inversión y Precios
+        </h2>
+      </div>
 
-      <!-- Chart 1: Lifting Cost Mensual -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80 flex flex-col">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-colven-navy">Lifting Cost Mensual: Barinas vs. Apure ($/bbl)</h3>
-            <p class="text-xs text-colven-slateMuted mt-0.5">Evolución Oct 2025 – Oct 2026 frente a referencias anuales PDVSA</p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Chart 1: Lifting Cost Mensual -->
+        <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
+            <div>
+              <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Lifting Cost Mensual: Barinas vs. Apure ($/bbl)</h3>
+              <p class="text-xs text-colven-slateMuted mt-1">Evolución Oct 2025 – Oct 2026 frente a referencias anuales PDVSA</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-colven-navy tabular-nums">
+                Ref. BRN: $11.03
+              </span>
+              <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 border border-amber-200/80 tabular-nums">
+                Ref. APU: $8.68
+              </span>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-colven-navy">
-              Ref. BRN: $11.03
+          <div class="relative h-[290px] w-full">
+            <canvas id="liftingChart"></canvas>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100">
+            <p class="text-[11.5px] text-colven-slateMuted leading-relaxed">
+              <span class="font-semibold text-colven-navy">Nota:</span> *Sep y Oct 2026 validados contra cajas, excluyendo CAPEX e incluyendo recobros PDVSA (Oct 25–Ago 26 preliminares).
+            </p>
+          </div>
+        </div>
+
+        <!-- Chart 2: CAPEX por Barril -->
+        <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
+            <div>
+              <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">CAPEX por Barril — Evolución Mensual ($/bbl)</h3>
+              <p class="text-xs text-colven-slateMuted mt-1">Inversión ejecutada por subcuenca y promedio consolidado (Oct 2025 – Oct 2026)</p>
+            </div>
+            <span class="inline-flex items-center rounded-lg bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 text-[11px] font-semibold text-colven-navy self-start shrink-0 tabular-nums">
+              Oct 26: $421.5K
             </span>
-            <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 border border-amber-200/70">
-              Ref. APU: $8.68
+          </div>
+          <div class="relative h-[290px] w-full">
+            <canvas id="capexChart"></canvas>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-colven-slateMuted">
+            <span><strong class="text-colven-navy">Octubre:</strong> Apure $379.1K (BES + Lubricador) · Barinas $42.4K (Transformadores KVA).</span>
+            <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-colven-navy">Fuera del Lifting Cost</span>
+          </div>
+        </div>
+
+        <!-- Chart 3: Breakeven vs Precio de Facturación -->
+        <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
+            <div>
+              <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Breakeven (P.E.) vs. Precio de Facturación</h3>
+              <p class="text-xs text-colven-slateMuted mt-1">Enero – Octubre 2026 · Fórmula: (OPEX + CAPEX + Factura) × Factor A</p>
+            </div>
+            <!-- Local Toggle Tabs -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto shrink-0 border border-slate-200/70" role="tablist">
+              <button type="button" id="peTabBarinas" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm">
+                CPPH Barinas
+              </button>
+              <button type="button" id="peTabApure" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy">
+                CPPH Apure
+              </button>
+            </div>
+          </div>
+          <div class="relative h-[290px] w-full">
+            <canvas id="breakevenChart"></canvas>
+          </div>
+          <!-- Oct vs Sep Bridge Summary Pills -->
+          <div id="peBridgeContainer" class="mt-5 pt-3.5 border-t border-slate-100">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Chart 4: Evolución de Precios vs Marcadores PLATTS -->
+        <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
+            <div>
+              <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Precios de Facturación vs. Marcadores PLATTS</h3>
+              <p class="text-xs text-colven-slateMuted mt-1">Ene – Oct 2026 · Merey 16 (Barinas) y Mesa 30 (Apure) vs. Benchmarks</p>
+            </div>
+            <!-- Toggle Checkbox for PLATTS -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200/90 rounded-xl px-3 py-1.5 self-start sm:self-auto shrink-0">
+              <input id="togglePlatts" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-colven-navy focus:ring-colven-gold accent-colven-navy" />
+              <span class="text-xs font-semibold text-colven-navy">Mostrar PLATTS</span>
+            </label>
+          </div>
+          <div class="relative h-[290px] w-full">
+            <canvas id="pricesChart"></canvas>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-colven-emerald">
+              <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              36/36 marcadores Ene–Sep verificados vs. PLATTS (Dif. $0.00)
             </span>
+            <span class="text-[11px] font-medium text-colven-slateMuted">Códigos: PCAAS00 · AAMBR00 · PCAAT00</span>
           </div>
         </div>
-        <div class="relative h-72 w-full">
-          <canvas id="liftingChart"></canvas>
-        </div>
-        <div class="mt-3 pt-3 border-t border-slate-100">
-          <p class="text-[11px] text-colven-slateMuted leading-relaxed">
-            <span class="font-semibold text-colven-navy">Nota:</span> *Sep y Oct 2026 validados contra cajas, excluyendo CAPEX e incluyendo recobros PDVSA (Oct 25–Ago 26 preliminares).
-          </p>
-        </div>
-      </div>
 
-      <!-- Chart 2: CAPEX por Barril -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80 flex flex-col">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-colven-navy">CAPEX por Barril — Evolución Mensual ($/bbl)</h3>
-            <p class="text-xs text-colven-slateMuted mt-0.5">Inversión ejecutada por subcuenca y promedio consolidado (Oct 2025 – Oct 2026)</p>
-          </div>
-          <span class="inline-flex items-center rounded-md bg-colven-gold/15 px-2.5 py-0.5 text-[11px] font-semibold text-colven-navy self-start">
-            Oct 26: $421.5K
-          </span>
-        </div>
-        <div class="relative h-72 w-full">
-          <canvas id="capexChart"></canvas>
-        </div>
-        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-colven-slateMuted">
-          <span><strong class="text-colven-navy">Octubre:</strong> Apure $379.1K (BES + Lubricador) · Barinas $42.4K (Transformadores KVA).</span>
-          <span class="font-medium text-colven-navy">Fuera del Lifting Cost</span>
-        </div>
       </div>
-
-      <!-- Chart 3: Breakeven vs Precio de Facturación -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80 flex flex-col">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-colven-navy">Breakeven (P.E.) vs. Precio de Facturación</h3>
-            <p class="text-xs text-colven-slateMuted mt-0.5">Enero – Octubre 2026 · Fórmula: (OPEX + CAPEX + Factura) × Factor A</p>
-          </div>
-          <!-- Local Toggle Tabs -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto" role="tablist">
-            <button type="button" id="peTabBarinas" class="pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm">
-              CPPH Barinas
-            </button>
-            <button type="button" id="peTabApure" class="pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy">
-              CPPH Apure
-            </button>
-          </div>
-        </div>
-        <div class="relative h-64 w-full">
-          <canvas id="breakevenChart"></canvas>
-        </div>
-        <!-- Oct vs Sep Bridge Summary Pills -->
-        <div id="peBridgeContainer" class="mt-4 pt-3 border-t border-slate-100">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-
-      <!-- Chart 4: Evolución de Precios vs Marcadores PLATTS -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80 flex flex-col">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-colven-navy">Precios de Facturación vs. Marcadores PLATTS</h3>
-            <p class="text-xs text-colven-slateMuted mt-0.5">Ene – Oct 2026 · Merey 16 (Barinas) y Mesa 30 (Apure) vs. Benchmarks</p>
-          </div>
-          <!-- Toggle Checkbox for PLATTS -->
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 self-start">
-            <input id="togglePlatts" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-colven-navy focus:ring-colven-gold accent-colven-navy" />
-            <span class="text-xs font-semibold text-colven-navy">Mostrar PLATTS</span>
-          </label>
-        </div>
-        <div class="relative h-64 w-full">
-          <canvas id="pricesChart"></canvas>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-colven-emerald">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            36/36 marcadores Ene–Sep verificados vs. PLATTS (Dif. $0.00)
-          </span>
-          <span class="text-[11px] text-colven-slateMuted">Códigos: PCAAS00 · AAMBR00 · PCAAT00</span>
-        </div>
-      </div>
-
     </section>
 
     <!-- BOTTOM SECTION: Executive Monthly Data Table (Ene 2026 – Oct 2026) -->
-    <section aria-label="Tabla Mensual de Indicadores Económicos" class="bg-white rounded-2xl shadow-card border border-slate-200/80 overflow-hidden">
-      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/60">
-        <div>
-          <h3 class="text-base font-bold text-colven-navy">Detalle Mensual de KPIs Económicos (Ene 2026 – Oct 2026)</h3>
-          <p class="text-xs text-colven-slateMuted mt-0.5">Producción fiscalizada, costos unitarios, precios de facturación, punto de equilibrio y margen unitario (Precio − P.E.)</p>
-        </div>
-        <div class="flex items-center gap-3 text-[11px] font-semibold">
-          <span class="inline-flex items-center gap-1 text-colven-emerald">
-            <span class="h-2 w-2 rounded-full bg-colven-emerald"></span> Margen Positivo
-          </span>
-          <span class="inline-flex items-center gap-1 text-colven-crimson">
-            <span class="h-2 w-2 rounded-full bg-colven-crimson"></span> Margen Negativo
-          </span>
-        </div>
+    <section aria-label="Tabla Mensual de Indicadores Económicos">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="h-4 w-1 rounded-full bg-colven-gold"></span>
+        <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+          Registro Mensual Detallado
+        </h2>
       </div>
 
-      <div class="overflow-x-auto">
-        <table id="kpiTable" class="min-w-full divide-y divide-slate-200 text-xs sm:text-[13px]">
-          <thead class="bg-colven-navy text-white">
-            <tr>
-              <th scope="col" class="px-3.5 py-3 text-left font-semibold whitespace-nowrap">Mes</th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Prod. Barinas<br><span class="text-[10px] font-normal text-slate-300">(bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Prod. Apure<br><span class="text-[10px] font-normal text-slate-300">(bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Lifting BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Lifting APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">CAPEX BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">CAPEX APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Precio BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Precio APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">P.E. BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">P.E. APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Margen BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-              <th scope="col" class="px-3 py-3 text-right font-semibold whitespace-nowrap">Margen APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
-            </tr>
-          </thead>
-          <tbody id="kpiTableBody" class="divide-y divide-slate-100 bg-white">
-            <!-- Populated dynamically by JS -->
-          </tbody>
-        </table>
+      <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-900/[0.06] overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-slate-50/90 to-white">
+          <div>
+            <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Detalle Mensual de KPIs Económicos (Ene 2026 – Oct 2026)</h3>
+            <p class="text-xs text-colven-slateMuted mt-1">Producción fiscalizada, costos unitarios, precios de facturación, punto de equilibrio y margen unitario (Precio − P.E.)</p>
+          </div>
+          <div class="flex items-center gap-3.5 text-[11.5px] font-semibold shrink-0">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-colven-emerald">
+              <span class="h-2 w-2 rounded-full bg-colven-emerald"></span> Margen Positivo
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-200/80 px-2.5 py-1 text-colven-crimson">
+              <span class="h-2 w-2 rounded-full bg-colven-crimson"></span> Margen Negativo
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table id="kpiTable" class="min-w-full divide-y divide-slate-200 text-xs sm:text-[13px]">
+            <thead class="bg-colven-navy text-white">
+              <tr>
+                <th scope="col" class="sticky left-0 z-10 bg-colven-navy px-4 py-3.5 text-left font-semibold whitespace-nowrap border-r border-white/10">Mes</th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">Prod. Barinas<br><span class="text-[10px] font-normal text-slate-300">(bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap border-r border-white/10">Prod. Apure<br><span class="text-[10px] font-normal text-slate-300">(bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">Lifting BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap border-r border-white/10">Lifting APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">CAPEX BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap border-r border-white/10">CAPEX APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">Precio BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap border-r border-white/10">Precio APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">P.E. BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap border-r border-white/10">P.E. APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-3.5 py-3.5 text-right font-semibold whitespace-nowrap">Margen BRN<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+                <th scope="col" class="px-4 py-3.5 text-right font-semibold whitespace-nowrap">Margen APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
+              </tr>
+            </thead>
+            <tbody id="kpiTableBody" class="divide-y divide-slate-100 bg-white">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- Corporate Footer -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200 mt-4">
+  <footer class="max-w-[1380px] mx-auto px-5 sm:px-8 py-6 border-t border-slate-200/80 mt-2">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-colven-slateMuted">
       <p>
         <strong class="text-colven-navy">Fuentes documentales:</strong>
@@ -343,9 +390,9 @@
         dubai: '#EA580C',
       };
 
-      // Global Chart.js Typography Defaults
+      // Global Chart.js Typography & Polish Defaults
       Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
-      Chart.defaults.color = '#475569';
+      Chart.defaults.color = '#64748B';
 
       // 13-Month Series (Oct 2025 - Oct 2026)
       const MONTHS_13_LIFTING = ['Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26*','Oct 26*'];
@@ -386,12 +433,32 @@
         apure:   [55.16, 97.35, 86.91, 92.47, 79.11, 52.64, 51.39, 61.38, 58.45, 61.29],
       };
 
+      // Subtle Executive Icons for the 4 KPI Cards
+      const CARD_ICONS = {
+        'kpi-lifting': {
+          bg: 'bg-colven-navy/10 text-colven-navy',
+          svg: '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>',
+        },
+        'kpi-capex': {
+          bg: 'bg-colven-gold/15 text-amber-800',
+          svg: '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
+        },
+        'kpi-breakeven': {
+          bg: 'bg-indigo-50 text-colven-navyLight',
+          svg: '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>',
+        },
+        'kpi-precio': {
+          bg: 'bg-amber-100/80 text-amber-800',
+          svg: '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+        },
+      };
+
       // KPI Card Content by Scope
       const KPI_CONTENT = {
         consolidado: {
           scopeLabel: 'Vista: Consolidado / Ambas',
           lifting: {
-            label: 'Lifting Cost (OPEX Operativo)',
+            label: 'Lifting Cost (OPEX)',
             value: '$5.19',
             unit: '/bbl',
             badge: '+$2.55 vs Sep $2.65 (+96.3%)',
@@ -407,20 +474,20 @@
             footer: 'Monto Oct: $421,481 (Solo activos ejecutados)',
           },
           breakeven: {
-            label: 'Breakeven (Punto de Equilibrio)',
+            label: 'Breakeven (P.E.)',
             dual: true,
             items: [
-              { name: 'Barinas', val: '$84.26/bbl', delta: '-$7.18 vs Sep $91.44', tone: 'emerald' },
-              { name: 'Apure',   val: '$61.29/bbl', delta: '+$2.84 vs Sep $58.45', tone: 'crimson' },
+              { name: 'Barinas', dot: 'bg-colven-navy', val: '$84.26', unit: '/bbl', delta: '-$7.18 vs Sep', tone: 'emerald' },
+              { name: 'Apure',   dot: 'bg-colven-gold', val: '$61.29', unit: '/bbl', delta: '+$2.84 vs Sep', tone: 'crimson' },
             ],
             footer: 'Sin gastos administrativos · Base Cl. 38.2',
           },
           precio: {
-            label: 'Precio de Facturación (Oct 2026)',
+            label: 'Precio de Facturación',
             dual: true,
             items: [
-              { name: 'Barinas', val: '$90.36/bbl', delta: '-$7.89 vs Sep', tone: 'crimson' },
-              { name: 'Apure',   val: '$95.65/bbl', delta: '+$0.98 vs Sep', tone: 'emerald' },
+              { name: 'Barinas', dot: 'bg-colven-navy', val: '$90.36', unit: '/bbl', delta: '-$7.89 vs Sep', tone: 'crimson' },
+              { name: 'Apure',   dot: 'bg-colven-gold', val: '$95.65', unit: '/bbl', delta: '+$0.98 vs Sep', tone: 'emerald' },
             ],
             footer: 'Facturado Oct: $9.07 MM (95,441 bbl inc.)',
           },
@@ -428,7 +495,7 @@
         barinas: {
           scopeLabel: 'Vista: CPPH Barinas',
           lifting: {
-            label: 'Lifting Cost · CPPH Barinas',
+            label: 'Lifting Cost · Barinas',
             value: '$1.06',
             unit: '/bbl',
             badge: '+$0.24 vs Sep $0.82 (+29.7%)',
@@ -445,7 +512,7 @@
             footer: 'Monto Oct: $42,425 (Transformadores KVA)',
           },
           breakeven: {
-            label: 'Breakeven · CPPH Barinas',
+            label: 'Breakeven · Barinas',
             value: '$84.26',
             unit: '/bbl',
             badge: '-$7.18 vs Sep $91.44',
@@ -454,7 +521,7 @@
             footerHighlight: 'emerald',
           },
           precio: {
-            label: 'Precio de Facturación · Barinas',
+            label: 'Precio Factura · Barinas',
             value: '$90.36',
             unit: '/bbl',
             badge: '-$7.89 vs Sep $98.25',
@@ -465,7 +532,7 @@
         apure: {
           scopeLabel: 'Vista: CPPH Apure',
           lifting: {
-            label: 'Lifting Cost · CPPH Apure',
+            label: 'Lifting Cost · Apure',
             value: '$8.29',
             unit: '/bbl',
             badge: '+$4.25 vs Sep $4.04 (+105.3%)',
@@ -482,7 +549,7 @@
             footer: 'Monto Oct: $379,056 (Equipos BES + Lubricador)',
           },
           breakeven: {
-            label: 'Breakeven · CPPH Apure',
+            label: 'Breakeven · Apure',
             value: '$61.29',
             unit: '/bbl',
             badge: '+$2.84 vs Sep $58.45',
@@ -491,7 +558,7 @@
             footerHighlight: 'emerald',
           },
           precio: {
-            label: 'Precio de Facturación · Apure',
+            label: 'Precio Factura · Apure',
             value: '$95.65',
             unit: '/bbl',
             badge: '+$0.98 vs Sep $94.67',
@@ -513,47 +580,64 @@
       // 2. RENDER KPI CARDS
       // =========================================================================
       function badgeClasses(tone) {
-        if (tone === 'emerald') return 'bg-emerald-50 text-colven-emerald border-emerald-200';
-        if (tone === 'crimson') return 'bg-red-50 text-colven-crimson border-red-200';
-        return 'bg-amber-50 text-amber-800 border-amber-200';
+        if (tone === 'emerald') return 'bg-emerald-50 text-colven-emerald border-emerald-200/80';
+        if (tone === 'crimson') return 'bg-red-50 text-colven-crimson border-red-200/80';
+        return 'bg-amber-50 text-amber-800 border-amber-200/80';
       }
 
       function renderSingleCard(elId, data) {
         const el = document.getElementById(elId);
+        const iconCfg = CARD_ICONS[elId];
+
+        const headerHtml = `
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-[0.09em] text-colven-slateMuted">${data.label}</p>
+            <span class="h-8 w-8 rounded-xl ${iconCfg.bg} inline-flex items-center justify-center shrink-0">
+              ${iconCfg.svg}
+            </span>
+          </div>
+        `;
+
         if (data.dual) {
           const rowsHtml = data.items.map(item => `
-            <div class="flex items-baseline justify-between gap-2 py-1 border-b border-slate-100 last:border-0">
-              <span class="text-xs font-semibold text-slate-500">${item.name}</span>
-              <div class="text-right">
-                <span class="text-lg font-extrabold text-colven-navy tracking-tight">${item.val}</span>
-                <span class="block text-[11px] font-semibold ${item.tone === 'emerald' ? 'text-colven-emerald' : 'text-colven-crimson'}">${item.delta}</span>
+            <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-0 last:pb-0 first:pt-0">
+              <div class="inline-flex items-center gap-2 min-w-0">
+                <span class="h-2 w-2 rounded-full ${item.dot} shrink-0"></span>
+                <span class="text-xs font-semibold text-slate-600">${item.name}</span>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="flex items-baseline justify-end gap-0.5">
+                  <span class="text-lg font-extrabold text-colven-navy tracking-tight">${item.val}</span>
+                  <span class="text-[11px] font-medium text-colven-slateMuted">${item.unit}</span>
+                </div>
+                <span class="inline-block text-[11px] font-semibold ${item.tone === 'emerald' ? 'text-colven-emerald' : 'text-colven-crimson'}">${item.delta}</span>
               </div>
             </div>
           `).join('');
 
           el.innerHTML = `
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-colven-slateMuted mb-2">${data.label}</p>
-              <div class="space-y-1">${rowsHtml}</div>
+              ${headerHtml}
+              <div class="mt-3">${rowsHtml}</div>
             </div>
-            <p class="text-[11px] text-colven-slateMuted mt-3 pt-2.5 border-t border-slate-100 font-medium">${data.footer}</p>
+            <p class="text-[11.5px] text-colven-slateMuted mt-4 pt-3 border-t border-slate-100 font-medium leading-snug">${data.footer}</p>
           `;
         } else {
           const footerColor = data.footerHighlight === 'emerald' ? 'text-colven-emerald font-semibold' : 'text-colven-slateMuted font-medium';
           el.innerHTML = `
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-colven-slateMuted">${data.label}</p>
-              <div class="mt-2 flex items-baseline gap-1">
-                <span class="text-3xl font-extrabold text-colven-navy tracking-tight">${data.value}</span>
+              ${headerHtml}
+              <div class="mt-3.5 flex items-baseline gap-1 tabular-nums">
+                <span class="text-[32px] leading-none font-extrabold text-colven-navy tracking-tight">${data.value}</span>
                 <span class="text-sm font-semibold text-colven-slateMuted">${data.unit}</span>
               </div>
-              <div class="mt-2.5">
-                <span class="inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${badgeClasses(data.badgeTone)}">
+              <div class="mt-3">
+                <span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-semibold tabular-nums ${badgeClasses(data.badgeTone)}">
                   ${data.badge}
                 </span>
               </div>
             </div>
-            <p class="text-[11px] ${footerColor} mt-3 pt-2.5 border-t border-slate-100">${data.footer}</p>
+            <p class="text-[11.5px] ${footerColor} mt-4 pt-3 border-t border-slate-100 leading-snug">${data.footer}</p>
           `;
         }
       }
@@ -570,6 +654,23 @@
       // =========================================================================
       // 3. CHART INITIALIZATION
       // =========================================================================
+      const COMMON_TOOLTIP = {
+        backgroundColor: '#0A132C',
+        titleColor: '#F8FAFC',
+        bodyColor: '#E2E8F0',
+        borderColor: 'rgba(200, 155, 60, 0.35)',
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 10,
+        boxPadding: 5,
+      };
+
+      const COMMON_GRID = {
+        color: '#E2E8F0',
+        borderDash: [4, 4],
+        drawBorder: false,
+      };
+
       function initLiftingChart() {
         const ctx = document.getElementById('liftingChart').getContext('2d');
         liftingChart = new Chart(ctx, {
@@ -584,8 +685,10 @@
                 backgroundColor: COLORS.navy,
                 borderWidth: 2.5,
                 pointRadius: 3.5,
-                pointHoverRadius: 5.5,
-                tension: 0.25,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
               },
               {
                 label: 'CPPH Apure',
@@ -594,24 +697,26 @@
                 backgroundColor: COLORS.gold,
                 borderWidth: 2.5,
                 pointRadius: 3.5,
-                pointHoverRadius: 5.5,
-                tension: 0.25,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
               },
               {
                 label: 'General',
                 data: LIFTING_DATA.general,
                 borderColor: COLORS.slate,
                 backgroundColor: COLORS.slate,
-                borderWidth: 2,
+                borderWidth: 1.8,
                 borderDash: [4, 4],
                 pointRadius: 2.5,
-                tension: 0.25,
+                tension: 0.28,
               },
               {
                 label: 'Ref. PDVSA Barinas ($11.03)',
                 data: LIFTING_DATA.refBarinas,
-                borderColor: 'rgba(15, 27, 61, 0.45)',
-                borderWidth: 1.5,
+                borderColor: 'rgba(15, 27, 61, 0.4)',
+                borderWidth: 1.4,
                 borderDash: [6, 5],
                 pointRadius: 0,
                 fill: false,
@@ -619,8 +724,8 @@
               {
                 label: 'Ref. PDVSA Apure ($8.68)',
                 data: LIFTING_DATA.refApure,
-                borderColor: 'rgba(200, 155, 60, 0.65)',
-                borderWidth: 1.5,
+                borderColor: 'rgba(200, 155, 60, 0.6)',
+                borderWidth: 1.4,
                 borderDash: [6, 5],
                 pointRadius: 0,
                 fill: false,
@@ -634,12 +739,10 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { boxWidth: 12, usePointStyle: true, padding: 14, font: { size: 11 } },
+                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
               },
               tooltip: {
-                backgroundColor: COLORS.navy,
-                padding: 10,
-                cornerRadius: 8,
+                ...COMMON_TOOLTIP,
                 callbacks: {
                   label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
                 },
@@ -648,12 +751,14 @@
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: '#F1F5F9' },
-                ticks: { callback: (v) => '$' + v },
+                border: { display: false },
+                grid: COMMON_GRID,
+                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
               },
               x: {
+                border: { display: false },
                 grid: { display: false },
-                ticks: { font: { size: 11 } },
+                ticks: { padding: 6, font: { size: 11 } },
               },
             },
           },
@@ -671,7 +776,7 @@
                 label: 'CPPH Barinas',
                 data: CAPEX_DATA.barinas,
                 backgroundColor: COLORS.navy,
-                borderRadius: 4,
+                borderRadius: 5,
                 maxBarThickness: 18,
                 order: 2,
               },
@@ -679,7 +784,7 @@
                 label: 'CPPH Apure',
                 data: CAPEX_DATA.apure,
                 backgroundColor: COLORS.gold,
-                borderRadius: 4,
+                borderRadius: 5,
                 maxBarThickness: 18,
                 order: 2,
               },
@@ -694,7 +799,7 @@
                 pointRadius: 3,
                 pointBackgroundColor: '#FFFFFF',
                 pointBorderWidth: 2,
-                tension: 0.25,
+                tension: 0.28,
                 order: 1,
               },
             ],
@@ -706,12 +811,10 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { boxWidth: 12, usePointStyle: true, padding: 14, font: { size: 11 } },
+                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
               },
               tooltip: {
-                backgroundColor: COLORS.navy,
-                padding: 10,
-                cornerRadius: 8,
+                ...COMMON_TOOLTIP,
                 callbacks: {
                   label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
                 },
@@ -720,12 +823,14 @@
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: '#F1F5F9' },
-                ticks: { callback: (v) => '$' + v },
+                border: { display: false },
+                grid: COMMON_GRID,
+                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
               },
               x: {
+                border: { display: false },
                 grid: { display: false },
-                ticks: { font: { size: 11 } },
+                ticks: { padding: 6, font: { size: 11 } },
               },
             },
           },
@@ -757,19 +862,19 @@
             };
 
         const pills = bridgeData.steps.map(s => `
-          <span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${badgeClasses(s.tone)}">
+          <span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${badgeClasses(s.tone)}">
             ${s.label}: ${s.val}
           </span>
         `).join('');
 
         container.innerHTML = `
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span class="font-bold text-colven-navy mr-1">Puente Sep → Oct:</span>
-            <span class="rounded-lg bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">Sep ${bridgeData.start}</span>
+            <span class="font-bold text-colven-navy mr-0.5">Puente Sep → Oct:</span>
+            <span class="rounded-lg bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 tabular-nums">Sep ${bridgeData.start}</span>
             <span class="text-slate-400">→</span>
             ${pills}
             <span class="text-slate-400">→</span>
-            <span class="rounded-lg bg-colven-navy px-2 py-0.5 font-bold text-white">Oct ${bridgeData.end}</span>
+            <span class="rounded-lg bg-colven-navy px-2.5 py-0.5 font-bold text-white tabular-nums">Oct ${bridgeData.end}</span>
           </div>
         `;
       }
@@ -788,8 +893,10 @@
                 backgroundColor: COLORS.goldAlpha,
                 borderWidth: 2.5,
                 pointRadius: 3.5,
-                pointHoverRadius: 5.5,
-                tension: 0.25,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
                 fill: false,
               },
               {
@@ -800,8 +907,10 @@
                 borderWidth: 2.5,
                 borderDash: [5, 3],
                 pointRadius: 3.5,
-                pointHoverRadius: 5.5,
-                tension: 0.25,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
                 fill: false,
               },
             ],
@@ -813,12 +922,10 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { boxWidth: 12, usePointStyle: true, padding: 14, font: { size: 11 } },
+                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
               },
               tooltip: {
-                backgroundColor: COLORS.navy,
-                padding: 10,
-                cornerRadius: 8,
+                ...COMMON_TOOLTIP,
                 callbacks: {
                   label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
                   afterBody: (items) => {
@@ -836,12 +943,14 @@
             },
             scales: {
               y: {
-                grid: { color: '#F1F5F9' },
-                ticks: { callback: (v) => '$' + v },
+                border: { display: false },
+                grid: COMMON_GRID,
+                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
               },
               x: {
+                border: { display: false },
                 grid: { display: false },
-                ticks: { font: { size: 11 } },
+                ticks: { padding: 6, font: { size: 11 } },
               },
             },
           },
@@ -855,13 +964,13 @@
         const btnApure = document.getElementById('peTabApure');
 
         if (sub === 'barinas') {
-          btnBarinas.className = 'pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
-          btnApure.className = 'pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
+          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
+          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
           breakevenChart.data.datasets[0].data = PRICES_10.barinas;
           breakevenChart.data.datasets[1].data = BREAKEVEN_10.barinas;
         } else {
-          btnApure.className = 'pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
-          btnBarinas.className = 'pe-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
+          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
+          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
           breakevenChart.data.datasets[0].data = PRICES_10.apure;
           breakevenChart.data.datasets[1].data = BREAKEVEN_10.apure;
         }
@@ -883,7 +992,9 @@
                 backgroundColor: COLORS.navy,
                 borderWidth: 2.8,
                 pointRadius: 3.5,
-                tension: 0.25,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
               },
               {
                 label: 'Apure (Mesa 30)',
@@ -892,7 +1003,9 @@
                 backgroundColor: COLORS.gold,
                 borderWidth: 2.8,
                 pointRadius: 3.5,
-                tension: 0.25,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                tension: 0.28,
               },
               {
                 label: 'Dated Brent (PCAAS00)',
@@ -902,7 +1015,7 @@
                 borderWidth: 1.6,
                 borderDash: [4, 4],
                 pointRadius: 2,
-                tension: 0.25,
+                tension: 0.28,
                 hidden: !showPlattsMarkers,
               },
               {
@@ -913,7 +1026,7 @@
                 borderWidth: 1.6,
                 borderDash: [4, 4],
                 pointRadius: 2,
-                tension: 0.25,
+                tension: 0.28,
                 hidden: !showPlattsMarkers,
               },
               {
@@ -924,7 +1037,7 @@
                 borderWidth: 1.6,
                 borderDash: [4, 4],
                 pointRadius: 2,
-                tension: 0.25,
+                tension: 0.28,
                 hidden: !showPlattsMarkers,
               },
             ],
@@ -936,12 +1049,10 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { boxWidth: 12, usePointStyle: true, padding: 12, font: { size: 11 } },
+                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 14, font: { size: 11, weight: '500' } },
               },
               tooltip: {
-                backgroundColor: COLORS.navy,
-                padding: 10,
-                cornerRadius: 8,
+                ...COMMON_TOOLTIP,
                 callbacks: {
                   label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
                 },
@@ -949,12 +1060,14 @@
             },
             scales: {
               y: {
-                grid: { color: '#F1F5F9' },
-                ticks: { callback: (v) => '$' + v },
+                border: { display: false },
+                grid: COMMON_GRID,
+                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
               },
               x: {
+                border: { display: false },
                 grid: { display: false },
-                ticks: { font: { size: 11 } },
+                ticks: { padding: 6, font: { size: 11 } },
               },
             },
           },
@@ -970,9 +1083,9 @@
         // Update Top Pill Styling
         document.querySelectorAll('.subcuenca-btn').forEach(btn => {
           if (btn.dataset.subcuenca === scope) {
-            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm';
+            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm';
           } else {
-            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-200 hover:text-white';
+            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 text-slate-200 hover:text-white';
           }
         });
 
@@ -1042,28 +1155,29 @@
           const marA  = precA - peA;
 
           const isOct = i === MONTHS_10.length - 1;
-          const rowBg = isOct ? 'bg-amber-50/50 font-semibold' : 'hover:bg-slate-50/80';
+          const rowBg = isOct ? 'bg-amber-50/70 font-semibold' : 'even:bg-slate-50/40 hover:bg-slate-100/60';
+          const stickyBg = isOct ? 'bg-amber-50 border-l-[3px] border-l-colven-gold' : 'bg-white';
 
           const marBClass = marB >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
           const marAClass = marA >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
 
           rows.push(`
             <tr class="${rowBg} transition-colors">
-              <td class="px-3.5 py-2.5 text-left font-semibold text-colven-navy whitespace-nowrap">
-                ${mes}${isOct ? ' <span class="ml-1 inline-block rounded bg-colven-gold/20 px-1.5 py-0.5 text-[10px] font-bold text-colven-navy">VAL</span>' : ''}
+              <td class="sticky left-0 z-[5] ${stickyBg} px-4 py-3 text-left font-semibold text-colven-navy whitespace-nowrap border-r border-slate-100">
+                ${mes}${isOct ? ' <span class="ml-1.5 inline-block rounded-md bg-colven-gold/25 border border-colven-gold/40 px-1.5 py-0.5 text-[10px] font-bold text-colven-navy">VAL</span>' : ''}
               </td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatInt(prodB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatInt(prodA)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-800">${formatCurrency(liftB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-800">${formatCurrency(liftA)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatCurrency(capB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatCurrency(capA)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums font-medium text-colven-navy">${formatCurrency(precB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums font-medium text-colven-navy">${formatCurrency(precA)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatCurrency(peB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums text-slate-700">${formatCurrency(peA)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums ${marBClass}">${formatMargin(marB)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums ${marAClass}">${formatMargin(marA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatInt(prodB)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatInt(prodA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800">${formatCurrency(liftB)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800 border-r border-slate-100">${formatCurrency(liftA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(capB)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(capA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy">${formatCurrency(precB)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy border-r border-slate-100">${formatCurrency(precA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(peB)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(peA)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums ${marBClass}">${formatMargin(marB)}</td>
+              <td class="px-4 py-3 text-right tabular-nums ${marAClass}">${formatMargin(marA)}</td>
             </tr>
           `);
         }
