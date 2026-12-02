@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "empresa": "COLVEN BUSINESS & CORP. S.A.S.",
+    "rif": "J-50579193-1",
+    "direccion": "Dirección de Finanzas",
+    "cierre_validado": "Octubre 2026",
+    "mes_actual_nombre": "Octubre 2026",
+    "mes_anterior_nombre": "Septiembre 2026",
+    "periodo_label": "Oct 2025 – Oct 2026",
+    "corte_cobranza": "04/11/2026",
+    "rango_facturas": "000001–000020",
+    "fuentes": "DF-LCP-2026-10-A01 · DF-LCP-2026-09 · DF-EXT-2026-001/002 · DF-PVP-2026-09",
+    "nota_lifting": "*Sep y Oct 2026 validados contra cajas, excluyendo CAPEX e incluyendo recobros PDVSA (Oct 25–Ago 26 preliminares).",
+    "nota_capex_mes": "Apure $379.1K (BES + Lubricador) · Barinas $42.4K (Transformadores KVA).",
+    "nota_capex_barinas": "Transformadores KVA",
+    "nota_capex_apure": "Equipos BES + Lubricador",
+    "nota_platts": "36/36 marcadores Ene–Sep verificados vs. PLATTS (Dif. $0.00)",
+    "ref_pdvsa_barinas": 11.03,
+    "ref_pdvsa_apure": 8.68
+  },
+  "meses": [
+    {
+      "mes": "2025-10",
+      "label": "Oct 25",
+      "validado": false,
+      "barinas": { "produccion_bbl": 233740, "lifting_usd": 1922639, "lifting_bbl": 8.23, "capex_usd": 0, "capex_bbl": 0.00, "precio_bbl": null, "pe_bbl": null, "factor_a": 0.584, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "apure":   { "produccion_bbl": 92009,  "lifting_usd": 774898,  "lifting_bbl": 8.42, "capex_usd": 0, "capex_bbl": 0.00, "precio_bbl": null, "pe_bbl": null, "factor_a": 1.247, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "general": { "lifting_bbl": 8.28, "capex_bbl": 0.00 },
+      "platts":  { "brent": null, "mars": null, "dubai": null }
+    },
+    {
+      "mes": "2025-11",
+      "label": "Nov 25",
+      "validado": false,
+      "barinas": { "produccion_bbl": 216303, "lifting_usd": 1934488, "lifting_bbl": 8.94, "capex_usd": 0, "capex_bbl": 0.00, "precio_bbl": null, "pe_bbl": null, "factor_a": 0.610, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "apure":   { "produccion_bbl": 110884, "lifting_usd": 301656,  "lifting_bbl": 2.72, "capex_usd": 0, "capex_bbl": 0.00, "precio_bbl": null, "pe_bbl": null, "factor_a": 1.001, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "general": { "lifting_bbl": 6.83, "capex_bbl": 0.00 },
+      "platts":  { "brent": null, "mars": null, "dubai": null }
+    },
+    {
+      "mes": "2025-12",
+      "label": "Dic 25",
+      "validado": false,
+      "barinas": { "produccion_bbl": 223513, "lifting_usd": 2882766, "lifting_bbl": 12.90, "capex_usd": 248090, "capex_bbl": 1.11, "precio_bbl": null, "pe_bbl": null, "factor_a": 0.610, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "apure":   { "produccion_bbl": 114580, "lifting_usd": 307460,  "lifting_bbl": 2.68,  "capex_usd": 743,    "capex_bbl": 0.01, "precio_bbl": null, "pe_bbl": null, "factor_a": 1.001, "factura": null, "facturado_usd": null, "bbl_facturados": null },
+      "general": { "lifting_bbl": 9.44, "capex_bbl": 0.74 },
+      "platts":  { "brent": null, "mars": null, "dubai": null }
+    },
+    {
+      "mes": "2026-01",
+      "label": "Ene 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 136400, "lifting_usd": 2044464, "lifting_bbl": 14.99, "capex_usd": 296763,  "capex_bbl": 2.18, "precio_bbl": 47.19, "pe_bbl": 62.18,  "factor_a": 1.000, "factura": "000001", "facturado_usd": 240824.46,  "bbl_facturados": 5103  },
+      "apure":   { "produccion_bbl": 117193, "lifting_usd": 301793,  "lifting_bbl": 2.58,  "capex_usd": 83700,   "capex_bbl": 0.71, "precio_bbl": 53.78, "pe_bbl": 55.16,  "factor_a": 0.979, "factura": "000002", "facturado_usd": 134073.15,  "bbl_facturados": 2493  },
+      "general": { "lifting_bbl": 9.25, "capex_bbl": 1.50 },
+      "platts":  { "brent": 66.80, "mars": 59.03, "dubai": 61.97 }
+    },
+    {
+      "mes": "2026-02",
+      "label": "Feb 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 126000, "lifting_usd": 1405910, "lifting_bbl": 11.16, "capex_usd": 174451,  "capex_bbl": 1.38, "precio_bbl": 54.94, "pe_bbl": 64.63,  "factor_a": 0.978, "factura": "000003", "facturado_usd": 191840.07,  "bbl_facturados": 3492  },
+      "apure":   { "produccion_bbl": 81426,  "lifting_usd": 1417857, "lifting_bbl": 17.41, "capex_usd": 140651,  "capex_bbl": 1.73, "precio_bbl": 59.10, "pe_bbl": 97.35,  "factor_a": 1.272, "factura": "000004", "facturado_usd": 626928.08,  "bbl_facturados": 10608 },
+      "general": { "lifting_bbl": 13.61, "capex_bbl": 1.52 },
+      "platts":  { "brent": 71.15, "mars": 64.25, "dubai": 68.40 }
+    },
+    {
+      "mes": "2026-03",
+      "label": "Mar 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 148800, "lifting_usd": 2880022, "lifting_bbl": 19.35, "capex_usd": 1044882, "capex_bbl": 7.02, "precio_bbl": 99.59, "pe_bbl": 109.03, "factor_a": 0.917, "factura": "000005", "facturado_usd": 900503.32,  "bbl_facturados": 9042  },
+      "apure":   { "produccion_bbl": 147770, "lifting_usd": 2913286, "lifting_bbl": 19.71, "capex_usd": 1248991, "capex_bbl": 8.45, "precio_bbl": 92.25, "pe_bbl": 86.91,  "factor_a": 0.776, "factura": "000006", "facturado_usd": 3966224.54, "bbl_facturados": 42994 },
+      "general": { "lifting_bbl": 19.53, "capex_bbl": 7.73 },
+      "platts":  { "brent": 103.89, "mars": 98.15, "dubai": 128.52 }
+    },
+    {
+      "mes": "2026-04",
+      "label": "Abr 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 151997, "lifting_usd": 1837849, "lifting_bbl": 12.09, "capex_usd": 360906,  "capex_bbl": 2.37, "precio_bbl": 76.18, "pe_bbl": 76.66,  "factor_a": 0.868, "factura": "000007", "facturado_usd": 1814805.19, "bbl_facturados": 23823 },
+      "apure":   { "produccion_bbl": 156395, "lifting_usd": 5123869, "lifting_bbl": 32.76, "capex_usd": 495507,  "capex_bbl": 3.17, "precio_bbl": 97.52, "pe_bbl": 92.47,  "factor_a": 0.710, "factura": "000008", "facturado_usd": 4426810.10, "bbl_facturados": 45394 },
+      "general": { "lifting_bbl": 22.57, "capex_bbl": 2.78 },
+      "platts":  { "brent": 120.55, "mars": 103.60, "dubai": 105.70 }
+    },
+    {
+      "mes": "2026-05",
+      "label": "May 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 155000, "lifting_usd": 1934914, "lifting_bbl": 12.48, "capex_usd": 1129545, "capex_bbl": 7.29, "precio_bbl": 80.27, "pe_bbl": 81.62,  "factor_a": 0.880, "factura": "000010", "facturado_usd": 1446627.20, "bbl_facturados": 18022 },
+      "apure":   { "produccion_bbl": 176700, "lifting_usd": 4620623, "lifting_bbl": 26.15, "capex_usd": 1563588, "capex_bbl": 8.85, "precio_bbl": 95.72, "pe_bbl": 79.11,  "factor_a": 0.649, "factura": "000009", "facturado_usd": 5792756.18, "bbl_facturados": 60518 },
+      "general": { "lifting_bbl": 19.76, "capex_bbl": 8.12 },
+      "platts":  { "brent": 107.55, "mars": 101.72, "dubai": 103.15 }
+    },
+    {
+      "mes": "2026-06",
+      "label": "Jun 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 156000, "lifting_usd": 914525,  "lifting_bbl": 5.86,  "capex_usd": 135868,  "capex_bbl": 0.87, "precio_bbl": 68.03, "pe_bbl": 62.52,  "factor_a": 0.846, "factura": "000012", "facturado_usd": 1559890.06, "bbl_facturados": 22929 },
+      "apure":   { "produccion_bbl": 183000, "lifting_usd": 1169984, "lifting_bbl": 6.39,  "capex_usd": 480630,  "capex_bbl": 2.63, "precio_bbl": 80.38, "pe_bbl": 52.64,  "factor_a": 0.607, "factura": "000011", "facturado_usd": 5906426.80, "bbl_facturados": 73481 },
+      "general": { "lifting_bbl": 6.15, "capex_bbl": 1.82 },
+      "platts":  { "brent": 85.47, "mars": 83.03, "dubai": 79.45 }
+    },
+    {
+      "mes": "2026-07",
+      "label": "Jul 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 158100, "lifting_usd": 626497,  "lifting_bbl": 3.96,  "capex_usd": 265163,  "capex_bbl": 1.68, "precio_bbl": 64.73, "pe_bbl": 59.63,  "factor_a": 0.863, "factura": "000014", "facturado_usd": 1315080.32, "bbl_facturados": 20316 },
+      "apure":   { "produccion_bbl": 201500, "lifting_usd": 2953009, "lifting_bbl": 14.66, "capex_usd": 134663,  "capex_bbl": 0.67, "precio_bbl": 75.21, "pe_bbl": 51.39,  "factor_a": 0.569, "factura": "000013", "facturado_usd": 6568284.15, "bbl_facturados": 87333 },
+      "general": { "lifting_bbl": 9.95, "capex_bbl": 1.11 },
+      "platts":  { "brent": 83.41, "mars": 78.44, "dubai": 76.75 }
+    },
+    {
+      "mes": "2026-08",
+      "label": "Ago 26",
+      "validado": false,
+      "barinas": { "produccion_bbl": 155000, "lifting_usd": 1166089, "lifting_bbl": 7.52,  "capex_usd": 222995,  "capex_bbl": 1.44, "precio_bbl": 78.23, "pe_bbl": 75.50,  "factor_a": 0.880, "factura": "000015", "facturado_usd": 1071327.38, "bbl_facturados": 13695 },
+      "apure":   { "produccion_bbl": 195300, "lifting_usd": 4712109, "lifting_bbl": 24.13, "capex_usd": 439572,  "capex_bbl": 2.25, "precio_bbl": 80.34, "pe_bbl": 61.38,  "factor_a": 0.587, "factura": "000016", "facturado_usd": 7370985.34, "bbl_facturados": 91747 },
+      "general": { "lifting_bbl": 16.78, "capex_bbl": 1.89 },
+      "platts":  { "brent": 90.84, "mars": 83.34, "dubai": 88.75 }
+    },
+    {
+      "mes": "2026-09",
+      "label": "Sep 26",
+      "validado": true,
+      "barinas": { "produccion_bbl": 144000, "lifting_usd": 117593,  "lifting_bbl": 0.82,  "capex_usd": 97875,   "capex_bbl": 0.68, "precio_bbl": 98.25, "pe_bbl": 91.44,  "factor_a": 0.917, "factura": "000018", "facturado_usd": 1258743.52, "bbl_facturados": 12812 },
+      "apure":   { "produccion_bbl": 189000, "lifting_usd": 763377,  "lifting_bbl": 4.04,  "capex_usd": 152720,  "capex_bbl": 0.81, "precio_bbl": 94.67, "pe_bbl": 58.45,  "factor_a": 0.587, "factura": "000017", "facturado_usd": 7417119.54, "bbl_facturados": 78347 },
+      "general": { "lifting_bbl": 2.65, "capex_bbl": 0.75 },
+      "platts":  { "brent": 116.77, "mars": 97.53, "dubai": 113.71 }
+    },
+    {
+      "mes": "2026-10",
+      "label": "Oct 26",
+      "validado": true,
+      "barinas": { "produccion_bbl": 148454, "lifting_usd": 157190,  "lifting_bbl": 1.06,  "capex_usd": 42425,   "capex_bbl": 0.29, "precio_bbl": 90.36, "pe_bbl": 84.26,  "factor_a": 0.919, "factura": "000020", "facturado_usd": 1089216.32, "bbl_facturados": 12054 },
+      "apure":   { "produccion_bbl": 198088, "lifting_usd": 1642368, "lifting_bbl": 8.29,  "capex_usd": 379056,  "capex_bbl": 1.91, "precio_bbl": 95.65, "pe_bbl": 61.29,  "factor_a": 0.579, "factura": "000019", "facturado_usd": 7976102.36, "bbl_facturados": 83387 },
+      "general": { "lifting_bbl": 5.19, "capex_bbl": 1.22 },
+      "platts":  { "brent": 124.77, "mars": 100.76, "dubai": 110.73 }
+    }
+  ],
+  "puente_pe": {
+    "mes_anterior": "Sep",
+    "mes_actual": "Oct",
+    "barinas": [
+      { "label": "Precio", "val": -7.24 },
+      { "label": "OPEX", "val": 0.22 },
+      { "label": "CAPEX", "val": -0.36 },
+      { "label": "Factor A", "val": 0.20 }
+    ],
+    "apure": [
+      { "label": "Precio", "val": 0.58 },
+      { "label": "OPEX", "val": 2.50 },
+      { "label": "CAPEX", "val": 0.65 },
+      { "label": "Factor A", "val": -0.87 }
+    ]
+  },
+  "posicion_pdvsa": {
+    "corte": "04/11/2026",
+    "nota_corte": "Facturas de octubre (000019 y 000020) emitidas tras el corte · Excluye $2.50 MM pagados sin factura identificada",
+    "facturado": 52009249.40,
+    "cobrado_bcv": 20890603.69,
+    "cobrado_final": 17424214.30,
+    "perdida_cambiaria": 3466389.39,
+    "cxc_bruto": 31118645.71,
+    "cxp_recobros": 17704271.96,
+    "cxp_docs": 16,
+    "posicion_neta": 13414373.75,
+    "pagos_sin_factura": 2500048.36
+  },
+  "cobranza_facturas": [
+    { "factura": "000001", "subcuenca": "Barinas", "mes": "Ene 2026", "emision": "2026-05-27", "monto": 240824.46,  "cobrado": 0,          "saldo": 240824.46,  "estado": "Sin pago",      "dias": 161 },
+    { "factura": "000002", "subcuenca": "Apure",   "mes": "Ene 2026", "emision": "2026-05-27", "monto": 134073.15,  "cobrado": 131903.59,  "saldo": 2169.56,    "estado": "Pagada",        "dias": 161 },
+    { "factura": "000003", "subcuenca": "Barinas", "mes": "Feb 2026", "emision": "2026-05-27", "monto": 191840.07,  "cobrado": 191325.86,  "saldo": 514.21,     "estado": "Pagada",        "dias": 161 },
+    { "factura": "000004", "subcuenca": "Apure",   "mes": "Feb 2026", "emision": "2026-05-27", "monto": 626928.08,  "cobrado": 626246.03,  "saldo": 682.05,     "estado": "Pagada",        "dias": 161 },
+    { "factura": "000005", "subcuenca": "Barinas", "mes": "Mar 2026", "emision": "2026-05-27", "monto": 900503.32,  "cobrado": 885931.44,  "saldo": 14571.87,   "estado": "Pagada",        "dias": 161 },
+    { "factura": "000006", "subcuenca": "Apure",   "mes": "Mar 2026", "emision": "2026-05-27", "monto": 3966224.54, "cobrado": 3918325.60, "saldo": 47898.95,   "estado": "Pagada",        "dias": 161 },
+    { "factura": "000007", "subcuenca": "Barinas", "mes": "Abr 2026", "emision": "2026-05-27", "monto": 1814805.19, "cobrado": 1809940.78, "saldo": 4864.41,    "estado": "Pagada",        "dias": 161 },
+    { "factura": "000008", "subcuenca": "Apure",   "mes": "Abr 2026", "emision": "2026-05-27", "monto": 4426810.10, "cobrado": 4340949.00, "saldo": 85861.10,   "estado": "Pagada",        "dias": 161 },
+    { "factura": "000009", "subcuenca": "Apure",   "mes": "May 2026", "emision": "2026-07-09", "monto": 5792756.18, "cobrado": 2000052.21, "saldo": 3792703.96, "estado": "Abono parcial", "dias": 118 },
+    { "factura": "000010", "subcuenca": "Barinas", "mes": "May 2026", "emision": "2026-07-09", "monto": 1446627.20, "cobrado": 998096.50,  "saldo": 448530.70,  "estado": "Abono parcial", "dias": 118 },
+    { "factura": "000011", "subcuenca": "Apure",   "mes": "Jun 2026", "emision": "2026-07-15", "monto": 5906426.80, "cobrado": 0,          "saldo": 5906426.80, "estado": "Sin pago",      "dias": 112 },
+    { "factura": "000012", "subcuenca": "Barinas", "mes": "Jun 2026", "emision": "2026-07-15", "monto": 1559890.06, "cobrado": 1495618.84, "saldo": 64271.22,   "estado": "Abono parcial", "dias": 112 },
+    { "factura": "000013", "subcuenca": "Apure",   "mes": "Jul 2026", "emision": "2026-08-17", "monto": 6568284.15, "cobrado": 0,          "saldo": 6568284.15, "estado": "Sin pago",      "dias": 79  },
+    { "factura": "000014", "subcuenca": "Barinas", "mes": "Jul 2026", "emision": "2026-08-17", "monto": 1315080.32, "cobrado": 992175.72,  "saldo": 322904.59,  "estado": "Abono parcial", "dias": 79  },
+    { "factura": "000015", "subcuenca": "Barinas", "mes": "Ago 2026", "emision": "2026-09-18", "monto": 1071327.38, "cobrado": 999989.76,  "saldo": 71337.62,   "estado": "Abono parcial", "dias": 47  },
+    { "factura": "000016", "subcuenca": "Apure",   "mes": "Ago 2026", "emision": "2026-09-18", "monto": 7370985.34, "cobrado": 0,          "saldo": 7370985.34, "estado": "Sin pago",      "dias": 47  },
+    { "factura": "000017", "subcuenca": "Apure",   "mes": "Sep 2026", "emision": "2026-10-14", "monto": 7417119.54, "cobrado": 0,          "saldo": 7417119.54, "estado": "Sin pago",      "dias": 21  },
+    { "factura": "000018", "subcuenca": "Barinas", "mes": "Sep 2026", "emision": "2026-10-14", "monto": 1258743.52, "cobrado": 0,          "saldo": 1258743.52, "estado": "Sin pago",      "dias": 21  }
+  ],
+  "perdida_cambiaria": [
+    { "fecha": "2026-06-09", "label": "09/06", "tasa_bcv": 567.68, "usd_bcv": 2480645.25, "tasa_final": 777.75,  "usd_final": 1810623.85, "perdida_usd": 670021.41, "perdida_pct": 27.0 },
+    { "fecha": "2026-06-15", "label": "15/06", "tasa_bcv": 587.41, "usd_bcv": 1983918.35, "tasa_final": 793.74,  "usd_final": 1468195.31, "perdida_usd": 515723.04, "perdida_pct": 26.0 },
+    { "fecha": "2026-06-22", "label": "22/06", "tasa_bcv": 612.43, "usd_bcv": 1487637.70, "tasa_final": 712.61,  "usd_final": 1278509.59, "perdida_usd": 209128.11, "perdida_pct": 14.1 },
+    { "fecha": "2026-07-13", "label": "13/07", "tasa_bcv": 721.35, "usd_bcv": 2952242.28, "tasa_final": 857.70,  "usd_final": 2482904.25, "perdida_usd": 469338.03, "perdida_pct": 15.9 },
+    { "fecha": "2026-07-29", "label": "29/07", "tasa_bcv": 744.22, "usd_bcv": 2001266.64, "tasa_final": 856.00,  "usd_final": 1739933.02, "perdida_usd": 261333.63, "perdida_pct": 13.1 },
+    { "fecha": "2026-08-04", "label": "04/08", "tasa_bcv": 748.79, "usd_bcv": 1495618.84, "tasa_final": 824.76,  "usd_final": 1357854.93, "perdida_usd": 137763.91, "perdida_pct": 9.2  },
+    { "fecha": "2026-08-10", "label": "10/08", "tasa_bcv": 757.54, "usd_bcv": 998912.07,  "tasa_final": 885.19,  "usd_final": 854862.63,  "perdida_usd": 144049.44, "perdida_pct": 14.4 },
+    { "fecha": "2026-08-17", "label": "17/08", "tasa_bcv": 772.54, "usd_bcv": 998096.50,  "tasa_final": 891.50,  "usd_final": 864912.48,  "perdida_usd": 133184.03, "perdida_pct": 13.3 },
+    { "fecha": "2026-08-21", "label": "21/08", "tasa_bcv": 779.95, "usd_bcv": 2000052.21, "tasa_final": 937.50,  "usd_final": 1663936.77, "perdida_usd": 336115.44, "perdida_pct": 16.8 },
+    { "fecha": "2026-09-07", "label": "07/09", "tasa_bcv": 813.73, "usd_bcv": 992175.72,  "tasa_final": 976.86,  "usd_final": 826488.09,  "perdida_usd": 165687.64, "perdida_pct": 16.7 },
+    { "fecha": "2026-10-02", "label": "02/10", "tasa_bcv": 866.56, "usd_bcv": 999989.76,  "tasa_final": 978.00,  "usd_final": 886044.10,  "perdida_usd": 113945.66, "perdida_pct": 11.4 },
+    { "fecha": "2026-10-16", "label": "16/10", "tasa_bcv": 880.12, "usd_bcv": 1000007.66, "tasa_final": 1008.00, "usd_final": 873141.61,  "perdida_usd": 126866.05, "perdida_pct": 12.7 },
+    { "fecha": "2026-10-30", "label": "30/10", "tasa_bcv": 889.26, "usd_bcv": 1500040.70, "tasa_final": 1013.00, "usd_final": 1316807.69, "perdida_usd": 183233.01, "perdida_pct": 12.2 }
+  ]
+}

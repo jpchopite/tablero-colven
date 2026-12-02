@@ -59,26 +59,11 @@
         radial-gradient(circle at 92% -10%, rgba(245, 206, 82, 0.18), transparent 42%),
         linear-gradient(135deg, #0A132C 0%, #0F1B3D 55%, #162652 100%);
     }
-    /* Subtle scrollbar refinement for executive tables */
-    ::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E2E8F0;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748B;
-    }
-    .kpi-card {
-      position: relative;
-      overflow: hidden;
-    }
+    ::-webkit-scrollbar { height: 8px; width: 8px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+    .kpi-card { position: relative; overflow: hidden; }
   </style>
 </head>
 <body class="text-slate-800 font-sans antialiased selection:bg-colven-gold/20 selection:text-colven-navy">
@@ -88,30 +73,28 @@
     <svg class="h-4 w-4 text-colven-amber shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
-    <span id="toastMessage">Tabla exportada a CSV correctamente.</span>
+    <span id="toastMessage">Listo.</span>
   </div>
 
   <!-- Top Corporate Header -->
   <header class="header-glow text-white border-b-[3px] border-colven-gold sticky top-0 z-30 shadow-header">
     <div class="max-w-[1380px] mx-auto px-5 sm:px-8 py-4 sm:py-5">
       <div class="flex flex-col gap-4">
-        <!-- Row 1: Logo (Top Left) + Title + Validated Status Pill -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="flex items-center gap-4 min-w-0">
-            <!-- Colven Corporate Logo (Top Left) -->
-            <img src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-12 w-auto object-contain shrink-0" width="445" height="214" />
+            <img id="brandLogo" src="../assets/colven-logo.png" alt="COLVEN Business Corp." class="h-10 sm:h-12 w-auto object-contain shrink-0" width="445" height="214" onerror="this.style.display='none'" />
             <div class="hidden sm:block h-9 w-px bg-white/15 shrink-0" aria-hidden="true"></div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2.5">
                 <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
                   Dashboard de KPIs Económicos
                 </h1>
-                <span class="inline-flex items-center rounded-full bg-colven-gold/20 border border-colven-gold/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-colven-amber uppercase tracking-wider">
+                <span id="metaDireccion" class="inline-flex items-center rounded-full bg-colven-gold/20 border border-colven-gold/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-colven-amber uppercase tracking-wider">
                   Dirección de Finanzas
                 </span>
               </div>
-              <p class="text-xs sm:text-[13px] text-slate-300/90 mt-0.5 truncate">
-                Subcuencas Barinas y Apure · Período Oct 2025 – Oct 2026
+              <p id="metaPeriodo" class="text-xs sm:text-[13px] text-slate-300/90 mt-0.5 truncate">
+                Subcuencas Barinas y Apure · Cargando período...
               </p>
             </div>
           </div>
@@ -119,11 +102,11 @@
           <div class="inline-flex items-center gap-2 self-start sm:self-center rounded-full bg-white/[0.07] border border-white/15 px-3 py-1.5 text-xs text-slate-200 shrink-0">
             <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
             <span class="text-slate-300">Cierre validado:</span>
-            <strong class="font-semibold text-white">Octubre 2026</strong>
+            <strong id="metaCierre" class="font-semibold text-white">—</strong>
           </div>
         </div>
 
-        <!-- Row 2: Interactive Controls Bar -->
+        <!-- Interactive Controls Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/10">
           <div class="inline-flex rounded-xl bg-white/[0.08] p-1 backdrop-blur-sm border border-white/10" role="group" aria-label="Selector de Subcuenca">
             <button type="button" data-subcuenca="consolidado" class="subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm">
@@ -137,27 +120,49 @@
             </button>
           </div>
 
-          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 px-4 py-2 text-xs sm:text-[13px] font-semibold text-white transition-all duration-200">
-            <svg class="h-4 w-4 text-colven-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-            </svg>
-            <span>Exportar CSV</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="exportJsonBtn" type="button" title="Descargar data.json para análisis en Gemini o actualización mensual" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-white transition-all duration-200">
+              <svg class="h-4 w-4 text-colven-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span>Exportar JSON</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-white transition-all duration-200">
+              <svg class="h-4 w-4 text-colven-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Exportar CSV</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Offline / file:// Fallback Loader Banner (hidden by default) -->
+  <div id="loadErrorBanner" class="hidden max-w-[1380px] mx-auto px-5 sm:px-8 pt-6">
+    <div class="rounded-2xl bg-amber-50 border border-amber-300 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-sm font-bold text-colven-navy">No se pudo cargar <code class="px-1.5 py-0.5 bg-white rounded">kpi/data.json</code> automáticamente</h2>
+        <p class="text-xs text-slate-600 mt-1">Si abriste este archivo directo desde tu PC (<code class="text-[11px]">file://</code>), selecciona el archivo <code class="text-[11px]">data.json</code> manualmente o abre la versión autónoma.</p>
+      </div>
+      <label class="inline-flex items-center gap-2 cursor-pointer rounded-xl bg-colven-navy text-white px-4 py-2 text-xs font-semibold hover:bg-colven-navyLight shrink-0">
+        <span>Cargar data.json</span>
+        <input id="manualJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+    </div>
+  </div>
+
   <!-- Main Content Container -->
   <main class="max-w-[1380px] mx-auto px-5 sm:px-8 py-7 sm:py-9 space-y-8">
 
     <!-- TOP ROW: 4 Executive KPI Cards -->
-    <section aria-label="Indicadores Clave de Desempeño Octubre 2026">
+    <section aria-label="Indicadores Clave de Desempeño">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2.5">
           <span class="h-4 w-1 rounded-full bg-colven-gold"></span>
-          <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
-            Resumen Ejecutivo · Octubre 2026 vs. Septiembre 2026
+          <h2 id="resumenHeading" class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+            Resumen Ejecutivo
           </h2>
         </div>
         <span id="activeScopeBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-colven-navy bg-white border border-slate-200/90 shadow-sm px-3 py-1 rounded-full">
@@ -166,25 +171,10 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <!-- Card 1: Lifting Cost -->
-        <article id="kpi-lifting" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navy min-h-[204px] flex flex-col justify-between">
-          <!-- Populated dynamically by JS -->
-        </article>
-
-        <!-- Card 2: CAPEX por Barril -->
-        <article id="kpi-capex" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-gold min-h-[204px] flex flex-col justify-between">
-          <!-- Populated dynamically by JS -->
-        </article>
-
-        <!-- Card 3: Breakeven (Punto de Equilibrio) -->
-        <article id="kpi-breakeven" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navyLight min-h-[204px] flex flex-col justify-between">
-          <!-- Populated dynamically by JS -->
-        </article>
-
-        <!-- Card 4: Precio de Facturación -->
-        <article id="kpi-precio" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-amber min-h-[204px] flex flex-col justify-between">
-          <!-- Populated dynamically by JS -->
-        </article>
+        <article id="kpi-lifting" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navy min-h-[204px] flex flex-col justify-between"></article>
+        <article id="kpi-capex" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-gold min-h-[204px] flex flex-col justify-between"></article>
+        <article id="kpi-breakeven" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-navyLight min-h-[204px] flex flex-col justify-between"></article>
+        <article id="kpi-precio" class="kpi-card bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-slate-900/[0.06] border-t-[3px] border-t-colven-amber min-h-[204px] flex flex-col justify-between"></article>
       </div>
     </section>
 
@@ -198,29 +188,22 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
         <!-- Chart 1: Lifting Cost Mensual -->
         <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Lifting Cost Mensual: Barinas vs. Apure ($/bbl)</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">Evolución Oct 2025 – Oct 2026 frente a referencias anuales PDVSA</p>
+              <p id="liftingSub" class="text-xs text-colven-slateMuted mt-1">Evolución frente a referencias anuales PDVSA</p>
             </div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
-              <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-colven-navy tabular-nums">
-                Ref. BRN: $11.03
-              </span>
-              <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 border border-amber-200/80 tabular-nums">
-                Ref. APU: $8.68
-              </span>
+              <span id="refBrnPill" class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-colven-navy tabular-nums">Ref. BRN: —</span>
+              <span id="refApuPill" class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 border border-amber-200/80 tabular-nums">Ref. APU: —</span>
             </div>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="liftingChart"></canvas>
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="liftingChart"></canvas></div>
           <div class="mt-5 pt-3.5 border-t border-slate-100">
             <p class="text-[11.5px] text-colven-slateMuted leading-relaxed">
-              <span class="font-semibold text-colven-navy">Nota:</span> *Sep y Oct 2026 validados contra cajas, excluyendo CAPEX e incluyendo recobros PDVSA (Oct 25–Ago 26 preliminares).
+              <span class="font-semibold text-colven-navy">Nota:</span> <span id="notaLifting">—</span>
             </p>
           </div>
         </div>
@@ -230,17 +213,13 @@
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">CAPEX por Barril — Evolución Mensual ($/bbl)</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">Inversión ejecutada por subcuenca y promedio consolidado (Oct 2025 – Oct 2026)</p>
+              <p id="capexSub" class="text-xs text-colven-slateMuted mt-1">Inversión ejecutada por subcuenca y promedio consolidado</p>
             </div>
-            <span class="inline-flex items-center rounded-lg bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 text-[11px] font-semibold text-colven-navy self-start shrink-0 tabular-nums">
-              Oct 26: $421.5K
-            </span>
+            <span id="capexMesBadge" class="inline-flex items-center rounded-lg bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 text-[11px] font-semibold text-colven-navy self-start shrink-0 tabular-nums">—</span>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="capexChart"></canvas>
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="capexChart"></canvas></div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-colven-slateMuted">
-            <span><strong class="text-colven-navy">Octubre:</strong> Apure $379.1K (BES + Lubricador) · Barinas $42.4K (Transformadores KVA).</span>
+            <span><strong id="capexNotaLabel" class="text-colven-navy">Último mes:</strong> <span id="notaCapexMes">—</span></span>
             <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-colven-navy">Fuera del Lifting Cost</span>
           </div>
         </div>
@@ -250,54 +229,40 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Breakeven (P.E.) vs. Precio de Facturación</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">Enero – Octubre 2026 · Fórmula: (OPEX + CAPEX + Factura) × Factor A</p>
+              <p class="text-xs text-colven-slateMuted mt-1">Fórmula: (OPEX + CAPEX + Factura) × Factor A</p>
             </div>
-            <!-- Local Toggle Tabs -->
             <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto shrink-0 border border-slate-200/70" role="tablist">
-              <button type="button" id="peTabBarinas" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm">
-                CPPH Barinas
-              </button>
-              <button type="button" id="peTabApure" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy">
-                CPPH Apure
-              </button>
+              <button type="button" id="peTabBarinas" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm">CPPH Barinas</button>
+              <button type="button" id="peTabApure" class="pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy">CPPH Apure</button>
             </div>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="breakevenChart"></canvas>
-          </div>
-          <!-- Oct vs Sep Bridge Summary Pills -->
-          <div id="peBridgeContainer" class="mt-5 pt-3.5 border-t border-slate-100">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="breakevenChart"></canvas></div>
+          <div id="peBridgeContainer" class="mt-5 pt-3.5 border-t border-slate-100"></div>
         </div>
 
-        <!-- Chart 4: Evolución de Precios vs Marcadores PLATTS -->
+        <!-- Chart 4: Precios vs Marcadores PLATTS -->
         <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Precios de Facturación vs. Marcadores PLATTS</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">Ene – Oct 2026 · Merey 16 (Barinas) y Mesa 30 (Apure) vs. Benchmarks</p>
+              <p class="text-xs text-colven-slateMuted mt-1">Merey 16 (Barinas) y Mesa 30 (Apure) vs. Benchmarks</p>
             </div>
-            <!-- Toggle Checkbox for PLATTS -->
             <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200/90 rounded-xl px-3 py-1.5 self-start sm:self-auto shrink-0">
               <input id="togglePlatts" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-colven-navy focus:ring-colven-gold accent-colven-navy" />
               <span class="text-xs font-semibold text-colven-navy">Mostrar PLATTS</span>
             </label>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="pricesChart"></canvas>
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="pricesChart"></canvas></div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-colven-emerald">
               <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              36/36 marcadores Ene–Sep verificados vs. PLATTS (Dif. $0.00)
+              <span id="notaPlatts">—</span>
             </span>
             <span class="text-[11px] font-medium text-colven-slateMuted">Códigos: PCAAS00 · AAMBR00 · PCAAT00</span>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -306,12 +271,12 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2.5">
           <span class="h-4 w-1 rounded-full bg-colven-gold"></span>
-          <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
-            Facturación, Cobranza y Posición con PDVSA · Ene – Oct 2026
+          <h2 id="pdvsaHeading" class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+            Facturación, Cobranza y Posición con PDVSA
           </h2>
         </div>
-        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-colven-slateMuted bg-white border border-slate-200/90 shadow-sm px-3 py-1 rounded-full">
-          Corte cobranza: <strong class="text-colven-navy font-semibold">04/11/2026</strong> · Facturas 000001–000020
+        <span id="pdvsaCorteBadge" class="inline-flex items-center gap-1.5 text-xs font-medium text-colven-slateMuted bg-white border border-slate-200/90 shadow-sm px-3 py-1 rounded-full">
+          —
         </span>
       </div>
 
@@ -325,42 +290,32 @@
 
       <!-- 2-Column Charts: Facturación Mensual + Pérdida Cambiaria -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <!-- Chart 5: Facturación Mensual a PDVSA -->
         <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Facturación Mensual a PDVSA (MM US$)</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">Por mes de producción incremental · Facturas N° 000001 a 000020</p>
+              <p id="factSub" class="text-xs text-colven-slateMuted mt-1">Por mes de producción incremental</p>
             </div>
-            <span id="factTotalBadge" class="inline-flex items-center rounded-lg bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 text-[11px] font-semibold text-colven-navy self-start shrink-0 tabular-nums">
-              Acum: $61.07 MM
-            </span>
+            <span id="factTotalBadge" class="inline-flex items-center rounded-lg bg-colven-gold/15 border border-colven-gold/30 px-2.5 py-1 text-[11px] font-semibold text-colven-navy self-start shrink-0 tabular-nums">—</span>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="facturacionChart"></canvas>
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="facturacionChart"></canvas></div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-colven-slateMuted">
             <span><strong class="text-colven-navy">Base Cl. 38.2:</strong> Solo se factura el volumen incremental sobre 4.400 BPD (Barinas) y 3.700 BPD (Apure).</span>
-            <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-colven-navy tabular-nums">Oct 26: $9.07 MM</span>
+            <span id="factLastMesPill" class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-colven-navy tabular-nums">—</span>
           </div>
         </div>
 
-        <!-- Chart 6: Pérdida Cambiaria por Abono -->
         <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-shadow duration-200 ring-1 ring-slate-900/[0.06] flex flex-col justify-between">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100 min-h-[60px]">
             <div>
               <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Pérdida Cambiaria por Abono (% tasa BCV)</h3>
-              <p class="text-xs text-colven-slateMuted mt-1">13 abonos en bolívares convertidos por CriptoVzla (Jun – Oct 2026)</p>
+              <p id="fxSub" class="text-xs text-colven-slateMuted mt-1">Abonos en bolívares convertidos por CriptoVzla</p>
             </div>
-            <span class="inline-flex items-center rounded-lg bg-red-50 border border-red-200/80 px-2.5 py-1 text-[11px] font-semibold text-colven-crimson self-start shrink-0 tabular-nums">
-              Total: -$3.47 MM (16.6%)
-            </span>
+            <span id="fxTotalBadge" class="inline-flex items-center rounded-lg bg-red-50 border border-red-200/80 px-2.5 py-1 text-[11px] font-semibold text-colven-crimson self-start shrink-0 tabular-nums">—</span>
           </div>
-          <div class="relative h-[290px] w-full">
-            <canvas id="fxLossChart"></canvas>
-          </div>
+          <div class="relative h-[290px] w-full"><canvas id="fxLossChart"></canvas></div>
           <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-colven-slateMuted">
-            <span><strong class="text-colven-navy">Conversión real a caja:</strong> 33.5% de lo facturado ($17.42 MM recibidos de $20.89 MM BCV).</span>
+            <span id="fxFootNote">—</span>
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-colven-crimson">
               <span class="h-2 w-2 rounded-full bg-colven-crimson"></span> ≥ 20% pérdida
             </span>
@@ -372,8 +327,8 @@
       <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-900/[0.06] overflow-hidden">
         <div class="px-6 py-5 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-gradient-to-r from-slate-50/90 to-white">
           <div>
-            <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Estado de Cobranza por Factura PDVSA (Ene – Sep 2026 · Corte 04/11/2026)</h3>
-            <p class="text-xs text-colven-slateMuted mt-1">Ordenado por saldo pendiente · Facturas de octubre (000019 y 000020) emitidas tras el corte · Excluye $2.50 MM pagados sin factura identificada</p>
+            <h3 id="cobranzaTableTitle" class="text-[15px] font-bold text-colven-navy tracking-tight">Estado de Cobranza por Factura PDVSA</h3>
+            <p id="cobranzaTableSub" class="text-xs text-colven-slateMuted mt-1">—</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70" role="group" aria-label="Filtrar estado de factura">
@@ -391,10 +346,7 @@
           </div>
         </div>
 
-        <!-- Summary Strip -->
-        <div id="cobranzaSummaryStrip" class="px-6 py-3 bg-slate-50/80 border-b border-slate-200/70 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 tabular-nums">
-          <!-- Populated dynamically by JS -->
-        </div>
+        <div id="cobranzaSummaryStrip" class="px-6 py-3 bg-slate-50/80 border-b border-slate-200/70 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 tabular-nums"></div>
 
         <div class="overflow-x-auto">
           <table id="cobranzaTable" class="min-w-full divide-y divide-slate-200 text-xs sm:text-[13px]">
@@ -411,15 +363,13 @@
                 <th scope="col" class="px-4 py-3 text-center font-semibold whitespace-nowrap">Estado</th>
               </tr>
             </thead>
-            <tbody id="cobranzaTableBody" class="divide-y divide-slate-100 bg-white">
-              <!-- Populated dynamically by JS -->
-            </tbody>
+            <tbody id="cobranzaTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM SECTION: Executive Monthly Data Table (Ene 2026 – Oct 2026) -->
+    <!-- BOTTOM SECTION: Executive Monthly Data Table -->
     <section aria-label="Tabla Mensual de Indicadores Económicos">
       <div class="flex items-center gap-2.5 mb-4">
         <span class="h-4 w-1 rounded-full bg-colven-gold"></span>
@@ -431,7 +381,7 @@
       <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-900/[0.06] overflow-hidden">
         <div class="px-6 py-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-slate-50/90 to-white">
           <div>
-            <h3 class="text-[15px] font-bold text-colven-navy tracking-tight">Detalle Mensual de KPIs Económicos (Ene 2026 – Oct 2026)</h3>
+            <h3 id="kpiTableTitle" class="text-[15px] font-bold text-colven-navy tracking-tight">Detalle Mensual de KPIs Económicos</h3>
             <p class="text-xs text-colven-slateMuted mt-1">Producción fiscalizada, costos unitarios, precios de facturación, punto de equilibrio y margen unitario (Precio − P.E.)</p>
           </div>
           <div class="flex items-center gap-3.5 text-[11.5px] font-semibold shrink-0">
@@ -463,9 +413,7 @@
                 <th scope="col" class="px-4 py-3.5 text-right font-semibold whitespace-nowrap">Margen APU<br><span class="text-[10px] font-normal text-slate-300">($/bbl)</span></th>
               </tr>
             </thead>
-            <tbody id="kpiTableBody" class="divide-y divide-slate-100 bg-white">
-              <!-- Populated dynamically by JS -->
-            </tbody>
+            <tbody id="kpiTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
         </div>
       </div>
@@ -478,22 +426,17 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-colven-slateMuted">
       <p>
         <strong class="text-colven-navy">Fuentes documentales:</strong>
-        DF-LCP-2026-10-A01 · DF-LCP-2026-09 · DF-EXT-2026-001/002 · DF-PVP-2026-09
+        <span id="metaFuentes">—</span>
       </p>
-      <p class="font-medium text-colven-navy">
-        Dirección de Finanzas · COLVEN BUSINESS &amp; CORP. S.A.S. · RIF: J-50579193-1
-      </p>
+      <p id="metaEmpresa" class="font-medium text-colven-navy">—</p>
     </div>
   </footer>
 
-  <!-- Dashboard Logic & Chart Initialization -->
+  <!-- Dashboard Logic (100% Data-Driven from kpi/data.json) -->
   <script>
     (function () {
       'use strict';
 
-      // =========================================================================
-      // 1. CORPORATE COLORS & DATA DEFINITIONS
-      // =========================================================================
       const COLORS = {
         navy: '#0F1B3D',
         navyAlpha: 'rgba(15, 27, 61, 0.12)',
@@ -508,129 +451,9 @@
         dubai: '#EA580C',
       };
 
-      // Global Chart.js Typography & Polish Defaults
       Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
       Chart.defaults.color = '#64748B';
 
-      // 13-Month Series (Oct 2025 - Oct 2026)
-      const MONTHS_13_LIFTING = ['Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26*','Oct 26*'];
-      const MONTHS_13_CAPEX   = ['Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26','Oct 26'];
-
-      const LIFTING_DATA = {
-        barinas: [8.23, 8.94, 12.90, 14.99, 11.16, 19.35, 12.09, 12.48, 5.86, 3.96, 7.52, 0.82, 1.06],
-        apure:   [8.42, 2.72, 2.68, 2.58, 17.41, 19.71, 32.76, 26.15, 6.39, 14.66, 24.13, 4.04, 8.29],
-        general: [8.28, 6.83, 9.44, 9.25, 13.61, 19.53, 22.57, 19.76, 6.15, 9.95, 16.78, 2.65, 5.19],
-        refBarinas: Array(13).fill(11.03),
-        refApure:   Array(13).fill(8.68),
-      };
-
-      const CAPEX_DATA = {
-        barinas: [0.00, 0.00, 1.11, 2.18, 1.38, 7.02, 2.37, 7.29, 0.87, 1.68, 1.44, 0.68, 0.29],
-        apure:   [0.00, 0.00, 0.01, 0.71, 1.73, 8.45, 3.17, 8.85, 2.63, 0.67, 2.25, 0.81, 1.91],
-        general: [0.00, 0.00, 0.74, 1.50, 1.52, 7.73, 2.78, 8.12, 1.82, 1.11, 1.89, 0.75, 1.22],
-      };
-
-      // 10-Month Series (Ene 2026 - Oct 2026)
-      const MONTHS_10 = ['Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26','Oct 26'];
-
-      const PRODUCTION_10 = {
-        barinas: [136400, 126000, 148800, 151997, 155000, 156000, 158100, 155000, 144000, 148454],
-        apure:   [117193, 81426, 147770, 156395, 176700, 183000, 201500, 195300, 189000, 198088],
-      };
-
-      const PRICES_10 = {
-        barinas: [47.19, 54.94, 99.59, 76.18, 80.27, 68.03, 64.73, 78.23, 98.25, 90.36],
-        apure:   [53.78, 59.10, 92.25, 97.52, 95.72, 80.38, 75.21, 80.34, 94.67, 95.65],
-        brent:   [66.80, 71.15, 103.89, 120.55, 107.55, 85.47, 83.41, 90.84, 116.77, 124.77],
-        mars:    [59.03, 64.25, 98.15, 103.60, 101.72, 83.03, 78.44, 83.34, 97.53, 100.76],
-        dubai:   [61.97, 68.40, 128.52, 105.70, 103.15, 79.45, 76.75, 88.75, 113.71, 110.73],
-      };
-
-      const BREAKEVEN_10 = {
-        barinas: [62.18, 64.63, 109.03, 76.66, 81.62, 62.52, 59.63, 75.50, 91.44, 84.26],
-        apure:   [55.16, 97.35, 86.91, 92.47, 79.11, 52.64, 51.39, 61.38, 58.45, 61.29],
-      };
-
-      // PDVSA Facturación Mensual (Ene 2026 - Oct 2026 · Facturas 000001 a 000020)
-      const FACTURACION_MENSUAL = {
-        barinas: [
-          { factura: '000001', monto: 240824.46,  precio: 47.19, bbl: 5103  },
-          { factura: '000003', monto: 191840.07,  precio: 54.94, bbl: 3492  },
-          { factura: '000005', monto: 900503.32,  precio: 99.59, bbl: 9042  },
-          { factura: '000007', monto: 1814805.19, precio: 76.18, bbl: 23823 },
-          { factura: '000010', monto: 1446627.20, precio: 80.27, bbl: 18022 },
-          { factura: '000012', monto: 1559890.06, precio: 68.03, bbl: 22929 },
-          { factura: '000014', monto: 1315080.32, precio: 64.73, bbl: 20316 },
-          { factura: '000015', monto: 1071327.38, precio: 78.23, bbl: 13695 },
-          { factura: '000018', monto: 1258743.52, precio: 98.25, bbl: 12812 },
-          { factura: '000020', monto: 1089216.32, precio: 90.36, bbl: 12054 },
-        ],
-        apure: [
-          { factura: '000002', monto: 134073.15,  precio: 53.78, bbl: 2493  },
-          { factura: '000004', monto: 626928.08,  precio: 59.10, bbl: 10608 },
-          { factura: '000006', monto: 3966224.54, precio: 92.25, bbl: 42994 },
-          { factura: '000008', monto: 4426810.10, precio: 97.52, bbl: 45394 },
-          { factura: '000009', monto: 5792756.18, precio: 95.72, bbl: 60518 },
-          { factura: '000011', monto: 5906426.80, precio: 80.38, bbl: 73481 },
-          { factura: '000013', monto: 6568284.15, precio: 75.21, bbl: 87333 },
-          { factura: '000016', monto: 7370985.34, precio: 80.34, bbl: 91747 },
-          { factura: '000017', monto: 7417119.54, precio: 94.67, bbl: 78347 },
-          { factura: '000019', monto: 7976102.36, precio: 95.65, bbl: 83387 },
-        ],
-      };
-
-      // Posición consolidada con PDVSA al 04/11/2026 (Facturas Ene–Sep)
-      const POSICION_PDVSA = {
-        facturado: 52009249.40,
-        cobradoBcv: 20890603.69,
-        cobradoFinal: 17424214.30,
-        perdidaCambiaria: 3466389.39,
-        cxcBruto: 31118645.71,
-        cxpRecobros: 17704271.96,
-        posicionNeta: 13414373.75,
-        pagosSinFactura: 2500048.36,
-      };
-
-      // Estado de Cobranza por Factura (Corte 04/11/2026 · Facturas 000001 a 000018)
-      const COBRANZA_FACTURAS = [
-        { factura: '000001', subcuenca: 'Barinas', mes: 'Ene 2026', emision: '2026-05-27', monto: 240824.46,  cobrado: 0,          saldo: 240824.46,  estado: 'Sin pago',      dias: 161 },
-        { factura: '000002', subcuenca: 'Apure',   mes: 'Ene 2026', emision: '2026-05-27', monto: 134073.15,  cobrado: 131903.59,  saldo: 2169.56,    estado: 'Pagada',        dias: 161 },
-        { factura: '000003', subcuenca: 'Barinas', mes: 'Feb 2026', emision: '2026-05-27', monto: 191840.07,  cobrado: 191325.86,  saldo: 514.21,     estado: 'Pagada',        dias: 161 },
-        { factura: '000004', subcuenca: 'Apure',   mes: 'Feb 2026', emision: '2026-05-27', monto: 626928.08,  cobrado: 626246.03,  saldo: 682.05,     estado: 'Pagada',        dias: 161 },
-        { factura: '000005', subcuenca: 'Barinas', mes: 'Mar 2026', emision: '2026-05-27', monto: 900503.32,  cobrado: 885931.44,  saldo: 14571.87,   estado: 'Pagada',        dias: 161 },
-        { factura: '000006', subcuenca: 'Apure',   mes: 'Mar 2026', emision: '2026-05-27', monto: 3966224.54, cobrado: 3918325.60, saldo: 47898.95,   estado: 'Pagada',        dias: 161 },
-        { factura: '000007', subcuenca: 'Barinas', mes: 'Abr 2026', emision: '2026-05-27', monto: 1814805.19, cobrado: 1809940.78, saldo: 4864.41,    estado: 'Pagada',        dias: 161 },
-        { factura: '000008', subcuenca: 'Apure',   mes: 'Abr 2026', emision: '2026-05-27', monto: 4426810.10, cobrado: 4340949.00, saldo: 85861.10,   estado: 'Pagada',        dias: 161 },
-        { factura: '000009', subcuenca: 'Apure',   mes: 'May 2026', emision: '2026-07-09', monto: 5792756.18, cobrado: 2000052.21, saldo: 3792703.96, estado: 'Abono parcial', dias: 118 },
-        { factura: '000010', subcuenca: 'Barinas', mes: 'May 2026', emision: '2026-07-09', monto: 1446627.20, cobrado: 998096.50,  saldo: 448530.70,  estado: 'Abono parcial', dias: 118 },
-        { factura: '000011', subcuenca: 'Apure',   mes: 'Jun 2026', emision: '2026-07-15', monto: 5906426.80, cobrado: 0,          saldo: 5906426.80, estado: 'Sin pago',      dias: 112 },
-        { factura: '000012', subcuenca: 'Barinas', mes: 'Jun 2026', emision: '2026-07-15', monto: 1559890.06, cobrado: 1495618.84, saldo: 64271.22,   estado: 'Abono parcial', dias: 112 },
-        { factura: '000013', subcuenca: 'Apure',   mes: 'Jul 2026', emision: '2026-08-17', monto: 6568284.15, cobrado: 0,          saldo: 6568284.15, estado: 'Sin pago',      dias: 79  },
-        { factura: '000014', subcuenca: 'Barinas', mes: 'Jul 2026', emision: '2026-08-17', monto: 1315080.32, cobrado: 992175.72,  saldo: 322904.59,  estado: 'Abono parcial', dias: 79  },
-        { factura: '000015', subcuenca: 'Barinas', mes: 'Ago 2026', emision: '2026-09-18', monto: 1071327.38, cobrado: 999989.76,  saldo: 71337.62,   estado: 'Abono parcial', dias: 47  },
-        { factura: '000016', subcuenca: 'Apure',   mes: 'Ago 2026', emision: '2026-09-18', monto: 7370985.34, cobrado: 0,          saldo: 7370985.34, estado: 'Sin pago',      dias: 47  },
-        { factura: '000017', subcuenca: 'Apure',   mes: 'Sep 2026', emision: '2026-10-14', monto: 7417119.54, cobrado: 0,          saldo: 7417119.54, estado: 'Sin pago',      dias: 21  },
-        { factura: '000018', subcuenca: 'Barinas', mes: 'Sep 2026', emision: '2026-10-14', monto: 1258743.52, cobrado: 0,          saldo: 1258743.52, estado: 'Sin pago',      dias: 21  },
-      ];
-
-      // Pérdida Cambiaria por Abono (13 abonos CriptoVzla Jun–Oct 2026)
-      const PERDIDA_CAMBIARIA = [
-        { fecha: '2026-06-09', label: '09/06', tasaBcv: 567.68, usdBcv: 2480645.25, tasaFinal: 777.75,  usdFinal: 1810623.85, perdidaUsd: 670021.41, perdidaPct: 27.0 },
-        { fecha: '2026-06-15', label: '15/06', tasaBcv: 587.41, usdBcv: 1983918.35, tasaFinal: 793.74,  usdFinal: 1468195.31, perdidaUsd: 515723.04, perdidaPct: 26.0 },
-        { fecha: '2026-06-22', label: '22/06', tasaBcv: 612.43, usdBcv: 1487637.70, tasaFinal: 712.61,  usdFinal: 1278509.59, perdidaUsd: 209128.11, perdidaPct: 14.1 },
-        { fecha: '2026-07-13', label: '13/07', tasaBcv: 721.35, usdBcv: 2952242.28, tasaFinal: 857.70,  usdFinal: 2482904.25, perdidaUsd: 469338.03, perdidaPct: 15.9 },
-        { fecha: '2026-07-29', label: '29/07', tasaBcv: 744.22, usdBcv: 2001266.64, tasaFinal: 856.00,  usdFinal: 1739933.02, perdidaUsd: 261333.63, perdidaPct: 13.1 },
-        { fecha: '2026-08-04', label: '04/08', tasaBcv: 748.79, usdBcv: 1495618.84, tasaFinal: 824.76,  usdFinal: 1357854.93, perdidaUsd: 137763.91, perdidaPct: 9.2  },
-        { fecha: '2026-08-10', label: '10/08', tasaBcv: 757.54, usdBcv: 998912.07,  tasaFinal: 885.19,  usdFinal: 854862.63,  perdidaUsd: 144049.44, perdidaPct: 14.4 },
-        { fecha: '2026-08-17', label: '17/08', tasaBcv: 772.54, usdBcv: 998096.50,  tasaFinal: 891.50,  usdFinal: 864912.48,  perdidaUsd: 133184.03, perdidaPct: 13.3 },
-        { fecha: '2026-08-21', label: '21/08', tasaBcv: 779.95, usdBcv: 2000052.21, tasaFinal: 937.50,  usdFinal: 1663936.77, perdidaUsd: 336115.44, perdidaPct: 16.8 },
-        { fecha: '2026-09-07', label: '07/09', tasaBcv: 813.73, usdBcv: 992175.72,  tasaFinal: 976.86,  usdFinal: 826488.09,  perdidaUsd: 165687.64, perdidaPct: 16.7 },
-        { fecha: '2026-10-02', label: '02/10', tasaBcv: 866.56, usdBcv: 999989.76,  tasaFinal: 978.00,  usdFinal: 886044.10,  perdidaUsd: 113945.66, perdidaPct: 11.4 },
-        { fecha: '2026-10-16', label: '16/10', tasaBcv: 880.12, usdBcv: 1000007.66, tasaFinal: 1008.00, usdFinal: 873141.61,  perdidaUsd: 126866.05, perdidaPct: 12.7 },
-        { fecha: '2026-10-30', label: '30/10', tasaBcv: 889.26, usdBcv: 1500040.70, tasaFinal: 1013.00, usdFinal: 1316807.69, perdidaUsd: 183233.01, perdidaPct: 12.2 },
-      ];
-
-      // Subtle Executive Icons for the 4 KPI Cards
       const CARD_ICONS = {
         'kpi-lifting': {
           bg: 'bg-colven-navy/10 text-colven-navy',
@@ -666,137 +489,55 @@
         },
       };
 
-      // KPI Card Content by Scope
-      const KPI_CONTENT = {
-        consolidado: {
-          scopeLabel: 'Vista: Consolidado / Ambas',
-          lifting: {
-            label: 'Lifting Cost (OPEX)',
-            value: '$5.19',
-            unit: '/bbl',
-            badge: '+$2.55 vs Sep $2.65 (+96.3%)',
-            badgeTone: 'crimson',
-            footer: 'Gasto Oct: $1,799,558 · 346,542 bbl producidos',
-          },
-          capex: {
-            label: 'CAPEX por Barril',
-            value: '$1.22',
-            unit: '/bbl',
-            badge: '+$0.46 vs Sep $0.75 (+61.6%)',
-            badgeTone: 'amber',
-            footer: 'Monto Oct: $421,481 (Solo activos ejecutados)',
-          },
-          breakeven: {
-            label: 'Breakeven (P.E.)',
-            dual: true,
-            items: [
-              { name: 'Barinas', dot: 'bg-colven-navy', val: '$84.26', unit: '/bbl', delta: '-$7.18 vs Sep', tone: 'emerald' },
-              { name: 'Apure',   dot: 'bg-colven-gold', val: '$61.29', unit: '/bbl', delta: '+$2.84 vs Sep', tone: 'crimson' },
-            ],
-            footer: 'Sin gastos administrativos · Base Cl. 38.2',
-          },
-          precio: {
-            label: 'Precio de Facturación',
-            dual: true,
-            items: [
-              { name: 'Barinas', dot: 'bg-colven-navy', val: '$90.36', unit: '/bbl', delta: '-$7.89 vs Sep', tone: 'crimson' },
-              { name: 'Apure',   dot: 'bg-colven-gold', val: '$95.65', unit: '/bbl', delta: '+$0.98 vs Sep', tone: 'emerald' },
-            ],
-            footer: 'Facturado Oct: $9.07 MM (95,441 bbl inc.)',
-          },
-        },
-        barinas: {
-          scopeLabel: 'Vista: CPPH Barinas',
-          lifting: {
-            label: 'Lifting Cost · Barinas',
-            value: '$1.06',
-            unit: '/bbl',
-            badge: '+$0.24 vs Sep $0.82 (+29.7%)',
-            badgeTone: 'crimson',
-            footer: 'Ref. PDVSA: $11.03/bbl (-$9.97 bajo ref.)',
-            footerHighlight: 'emerald',
-          },
-          capex: {
-            label: 'CAPEX por Barril · Barinas',
-            value: '$0.29',
-            unit: '/bbl',
-            badge: '-$0.39 vs Sep $0.68 (-58.0%)',
-            badgeTone: 'emerald',
-            footer: 'Monto Oct: $42,425 (Transformadores KVA)',
-          },
-          breakeven: {
-            label: 'Breakeven · Barinas',
-            value: '$84.26',
-            unit: '/bbl',
-            badge: '-$7.18 vs Sep $91.44',
-            badgeTone: 'emerald',
-            footer: 'Factor A: 0.919 · Margen vs Factura: +$6.10/bbl',
-            footerHighlight: 'emerald',
-          },
-          precio: {
-            label: 'Precio Factura · Barinas',
-            value: '$90.36',
-            unit: '/bbl',
-            badge: '-$7.89 vs Sep $98.25',
-            badgeTone: 'crimson',
-            footer: 'Factura N° 000020: $1,089,216 (12,054 bbl)',
-          },
-        },
-        apure: {
-          scopeLabel: 'Vista: CPPH Apure',
-          lifting: {
-            label: 'Lifting Cost · Apure',
-            value: '$8.29',
-            unit: '/bbl',
-            badge: '+$4.25 vs Sep $4.04 (+105.3%)',
-            badgeTone: 'crimson',
-            footer: 'Ref. PDVSA: $8.68/bbl (-$0.39 bajo ref.)',
-            footerHighlight: 'emerald',
-          },
-          capex: {
-            label: 'CAPEX por Barril · Apure',
-            value: '$1.91',
-            unit: '/bbl',
-            badge: '+$1.11 vs Sep $0.81 (+136.8%)',
-            badgeTone: 'amber',
-            footer: 'Monto Oct: $379,056 (Equipos BES + Lubricador)',
-          },
-          breakeven: {
-            label: 'Breakeven · Apure',
-            value: '$61.29',
-            unit: '/bbl',
-            badge: '+$2.84 vs Sep $58.45',
-            badgeTone: 'crimson',
-            footer: 'Factor A: 0.579 · Margen vs Factura: +$34.36/bbl',
-            footerHighlight: 'emerald',
-          },
-          precio: {
-            label: 'Precio Factura · Apure',
-            value: '$95.65',
-            unit: '/bbl',
-            badge: '+$0.98 vs Sep $94.67',
-            badgeTone: 'emerald',
-            footer: 'Factura N° 000019: $7,976,102 (83,387 bbl)',
-          },
-        },
+      const COMMON_TOOLTIP = {
+        backgroundColor: '#0A132C',
+        titleColor: '#F8FAFC',
+        bodyColor: '#E2E8F0',
+        borderColor: 'rgba(200, 155, 60, 0.35)',
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 10,
+        boxPadding: 5,
       };
 
-      // State
+      const COMMON_GRID = {
+        color: '#E2E8F0',
+        borderDash: [4, 4],
+        drawBorder: false,
+      };
+
+      // Runtime State
+      let DATA = null;
+      let BILLING_MONTHS = [];
       let currentScope = 'consolidado';
       let currentPeSubcuenca = 'barinas';
       let showPlattsMarkers = true;
       let currentCobranzaEstado = 'todas';
-
-      // Chart instances
       let liftingChart, capexChart, breakevenChart, pricesChart, facturacionChart, fxLossChart;
 
-      // =========================================================================
-      // 2. RENDER KPI CARDS
-      // =========================================================================
+      // Formatting Helpers
+      const formatInt = (n) => Math.round(n).toLocaleString('en-US');
+      const formatCurrency = (n) => '$' + Number(n).toFixed(2);
+      const formatUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const formatUsdMM = (n) => '$' + (n / 1e6).toFixed(2) + ' MM';
+      const formatDeltaUsd = (d) => `${d >= 0 ? '+' : '-'}$${Math.abs(d).toFixed(2)}`;
+      const formatMargin = (n) => `${n >= 0 ? '+' : '-'}$${Math.abs(n).toFixed(2)}`;
+
       function badgeClasses(tone) {
         if (tone === 'emerald') return 'bg-emerald-50 text-colven-emerald border-emerald-200/80';
         if (tone === 'crimson') return 'bg-red-50 text-colven-crimson border-red-200/80';
         return 'bg-amber-50 text-amber-800 border-amber-200/80';
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
       }
 
       function renderSingleCard(elId, data) {
@@ -806,9 +547,7 @@
         const headerHtml = `
           <div class="flex items-center justify-between gap-2">
             <p class="text-[11px] font-bold uppercase tracking-[0.09em] text-colven-slateMuted">${data.label}</p>
-            <span class="h-8 w-8 rounded-xl ${iconCfg.bg} inline-flex items-center justify-center shrink-0">
-              ${iconCfg.svg}
-            </span>
+            <span class="h-8 w-8 rounded-xl ${iconCfg.bg} inline-flex items-center justify-center shrink-0">${iconCfg.svg}</span>
           </div>
         `;
 
@@ -830,10 +569,7 @@
           `).join('');
 
           el.innerHTML = `
-            <div>
-              ${headerHtml}
-              <div class="mt-3">${rowsHtml}</div>
-            </div>
+            <div>${headerHtml}<div class="mt-3">${rowsHtml}</div></div>
             <p class="text-[11.5px] text-colven-slateMuted mt-4 pt-3 border-t border-slate-100 font-medium leading-snug">${data.footer}</p>
           `;
         } else {
@@ -846,9 +582,7 @@
                 <span class="text-sm font-semibold text-colven-slateMuted">${data.unit}</span>
               </div>
               <div class="mt-3">
-                <span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-semibold tabular-nums ${badgeClasses(data.badgeTone)}">
-                  ${data.badge}
-                </span>
+                <span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-semibold tabular-nums ${badgeClasses(data.badgeTone)}">${data.badge}</span>
               </div>
             </div>
             <p class="text-[11.5px] ${footerColor} mt-4 pt-3 border-t border-slate-100 leading-snug">${data.footer}</p>
@@ -856,500 +590,233 @@
         }
       }
 
+      // =========================================================================
+      // 1. POPULATE STATIC / METADATA LABELS FROM DATA.JSON
+      // =========================================================================
+      function renderMeta() {
+        const m = DATA.meta;
+        const last = DATA.meses[DATA.meses.length - 1];
+        const firstBill = BILLING_MONTHS[0];
+        const lastBill = BILLING_MONTHS[BILLING_MONTHS.length - 1];
+        const capexLastTotal = (last.barinas.capex_usd || 0) + (last.apure.capex_usd || 0);
+        const factLastTotal = (lastBill.barinas.facturado_usd || 0) + (lastBill.apure.facturado_usd || 0);
+
+        document.getElementById('metaDireccion').textContent = m.direccion;
+        document.getElementById('metaPeriodo').textContent = `Subcuencas Barinas y Apure · Período ${m.periodo_label}`;
+        document.getElementById('metaCierre').textContent = m.cierre_validado;
+        document.getElementById('resumenHeading').textContent = `Resumen Ejecutivo · ${m.mes_actual_nombre} vs. ${m.mes_anterior_nombre}`;
+
+        document.getElementById('liftingSub').textContent = `Evolución ${m.periodo_label} frente a referencias anuales PDVSA`;
+        document.getElementById('refBrnPill').textContent = `Ref. BRN: $${m.ref_pdvsa_barinas.toFixed(2)}`;
+        document.getElementById('refApuPill').textContent = `Ref. APU: $${m.ref_pdvsa_apure.toFixed(2)}`;
+        document.getElementById('notaLifting').textContent = m.nota_lifting;
+
+        document.getElementById('capexSub').textContent = `Inversión ejecutada por subcuenca y promedio consolidado (${m.periodo_label})`;
+        document.getElementById('capexMesBadge').textContent = `${last.label}: $${(capexLastTotal / 1000).toFixed(1)}K`;
+        document.getElementById('capexNotaLabel').textContent = `${m.mes_actual_nombre.split(' ')[0]}:`;
+        document.getElementById('notaCapexMes').textContent = m.nota_capex_mes;
+
+        document.getElementById('notaPlatts').textContent = m.nota_platts;
+
+        document.getElementById('pdvsaHeading').textContent = `Facturación, Cobranza y Posición con PDVSA · ${firstBill.label} – ${lastBill.label}`;
+        document.getElementById('pdvsaCorteBadge').innerHTML = `Corte cobranza: <strong class="text-colven-navy font-semibold">${m.corte_cobranza}</strong> · Facturas ${m.rango_facturas}`;
+        document.getElementById('factSub').textContent = `Por mes de producción incremental · Facturas N° ${m.rango_facturas}`;
+        document.getElementById('factLastMesPill').textContent = `${lastBill.label}: ${formatUsdMM(factLastTotal)}`;
+
+        const pos = DATA.posicion_pdvsa;
+        const fxPct = (pos.perdida_cambiaria / pos.cobrado_bcv) * 100;
+        const pctReal = (pos.cobrado_final / pos.facturado) * 100;
+        document.getElementById('fxSub').textContent = `${DATA.perdida_cambiaria.length} abonos en bolívares convertidos por CriptoVzla`;
+        document.getElementById('fxTotalBadge').textContent = `Total: -${formatUsdMM(pos.perdida_cambiaria)} (${fxPct.toFixed(1)}%)`;
+        document.getElementById('fxFootNote').innerHTML = `<strong class="text-colven-navy">Conversión real a caja:</strong> ${pctReal.toFixed(1)}% de lo facturado (${formatUsdMM(pos.cobrado_final)} recibidos de ${formatUsdMM(pos.cobrado_bcv)} BCV).`;
+
+        document.getElementById('cobranzaTableTitle').textContent = `Estado de Cobranza por Factura PDVSA (Corte ${pos.corte})`;
+        document.getElementById('cobranzaTableSub').textContent = `Ordenado por saldo pendiente · ${pos.nota_corte}`;
+        document.getElementById('kpiTableTitle').textContent = `Detalle Mensual de KPIs Económicos (${firstBill.label} – ${lastBill.label})`;
+
+        document.getElementById('metaFuentes').textContent = m.fuentes;
+        document.getElementById('metaEmpresa').textContent = `${m.direccion} · ${m.empresa} · RIF: ${m.rif}`;
+      }
+
+      // =========================================================================
+      // 2. COMPUTE & RENDER TOP 4 EXECUTIVE KPI CARDS AUTOMATICALLY
+      // =========================================================================
       function renderKpiCards(scope) {
-        const content = KPI_CONTENT[scope];
-        document.getElementById('activeScopeBadge').textContent = content.scopeLabel;
-        renderSingleCard('kpi-lifting', content.lifting);
-        renderSingleCard('kpi-capex', content.capex);
-        renderSingleCard('kpi-breakeven', content.breakeven);
-        renderSingleCard('kpi-precio', content.precio);
-      }
+        const cur = DATA.meses[DATA.meses.length - 1];
+        const prev = DATA.meses[DATA.meses.length - 2];
+        const prevShort = prev.label.split(' ')[0];
+        const curShort = cur.label.split(' ')[0];
+        const m = DATA.meta;
 
-      // =========================================================================
-      // 3. CHART INITIALIZATION
-      // =========================================================================
-      const COMMON_TOOLTIP = {
-        backgroundColor: '#0A132C',
-        titleColor: '#F8FAFC',
-        bodyColor: '#E2E8F0',
-        borderColor: 'rgba(200, 155, 60, 0.35)',
-        borderWidth: 1,
-        padding: 12,
-        cornerRadius: 10,
-        boxPadding: 5,
-      };
+        const scopeLabels = {
+          consolidado: 'Vista: Consolidado / Ambas',
+          barinas: 'Vista: CPPH Barinas',
+          apure: 'Vista: CPPH Apure',
+        };
+        document.getElementById('activeScopeBadge').textContent = scopeLabels[scope];
 
-      const COMMON_GRID = {
-        color: '#E2E8F0',
-        borderDash: [4, 4],
-        drawBorder: false,
-      };
+        if (scope === 'consolidado') {
+          const liftDiff = cur.general.lifting_bbl - prev.general.lifting_bbl;
+          const liftPct = prev.general.lifting_bbl ? (liftDiff / prev.general.lifting_bbl) * 100 : 0;
+          const totalLiftUsd = cur.barinas.lifting_usd + cur.apure.lifting_usd;
+          const totalProd = cur.barinas.produccion_bbl + cur.apure.produccion_bbl;
 
-      function initLiftingChart() {
-        const ctx = document.getElementById('liftingChart').getContext('2d');
-        liftingChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: MONTHS_13_LIFTING,
-            datasets: [
-              {
-                label: 'CPPH Barinas',
-                data: LIFTING_DATA.barinas,
-                borderColor: COLORS.navy,
-                backgroundColor: COLORS.navy,
-                borderWidth: 2.5,
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-              },
-              {
-                label: 'CPPH Apure',
-                data: LIFTING_DATA.apure,
-                borderColor: COLORS.gold,
-                backgroundColor: COLORS.gold,
-                borderWidth: 2.5,
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-              },
-              {
-                label: 'General',
-                data: LIFTING_DATA.general,
-                borderColor: COLORS.slate,
-                backgroundColor: COLORS.slate,
-                borderWidth: 1.8,
-                borderDash: [4, 4],
-                pointRadius: 2.5,
-                tension: 0.28,
-              },
-              {
-                label: 'Ref. PDVSA Barinas ($11.03)',
-                data: LIFTING_DATA.refBarinas,
-                borderColor: 'rgba(15, 27, 61, 0.4)',
-                borderWidth: 1.4,
-                borderDash: [6, 5],
-                pointRadius: 0,
-                fill: false,
-              },
-              {
-                label: 'Ref. PDVSA Apure ($8.68)',
-                data: LIFTING_DATA.refApure,
-                borderColor: 'rgba(200, 155, 60, 0.6)',
-                borderWidth: 1.4,
-                borderDash: [6, 5],
-                pointRadius: 0,
-                fill: false,
-              },
+          const capDiff = cur.general.capex_bbl - prev.general.capex_bbl;
+          const capPct = prev.general.capex_bbl ? (capDiff / prev.general.capex_bbl) * 100 : 0;
+          const totalCapUsd = cur.barinas.capex_usd + cur.apure.capex_usd;
+
+          const peDiffB = cur.barinas.pe_bbl - prev.barinas.pe_bbl;
+          const peDiffA = cur.apure.pe_bbl - prev.apure.pe_bbl;
+          const prDiffB = cur.barinas.precio_bbl - prev.barinas.precio_bbl;
+          const prDiffA = cur.apure.precio_bbl - prev.apure.precio_bbl;
+          const factMes = (cur.barinas.facturado_usd || 0) + (cur.apure.facturado_usd || 0);
+          const bblFactMes = (cur.barinas.bbl_facturados || 0) + (cur.apure.bbl_facturados || 0);
+
+          renderSingleCard('kpi-lifting', {
+            label: 'Lifting Cost (OPEX)',
+            value: formatCurrency(cur.general.lifting_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(liftDiff)} vs ${prevShort} ${formatCurrency(prev.general.lifting_bbl)} (${liftPct >= 0 ? '+' : ''}${liftPct.toFixed(1)}%)`,
+            badgeTone: liftDiff > 0 ? 'crimson' : 'emerald',
+            footer: `Gasto ${curShort}: ${formatUsd(totalLiftUsd)} · ${formatInt(totalProd)} bbl producidos`,
+          });
+
+          renderSingleCard('kpi-capex', {
+            label: 'CAPEX por Barril',
+            value: formatCurrency(cur.general.capex_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(capDiff)} vs ${prevShort} ${formatCurrency(prev.general.capex_bbl)} (${capPct >= 0 ? '+' : ''}${capPct.toFixed(1)}%)`,
+            badgeTone: capDiff > 0 ? 'amber' : 'emerald',
+            footer: `Monto ${curShort}: ${formatUsd(totalCapUsd)} (Solo activos ejecutados)`,
+          });
+
+          renderSingleCard('kpi-breakeven', {
+            label: 'Breakeven (P.E.)',
+            dual: true,
+            items: [
+              { name: 'Barinas', dot: 'bg-colven-navy', val: formatCurrency(cur.barinas.pe_bbl), unit: '/bbl', delta: `${formatDeltaUsd(peDiffB)} vs ${prevShort}`, tone: peDiffB <= 0 ? 'emerald' : 'crimson' },
+              { name: 'Apure',   dot: 'bg-colven-gold', val: formatCurrency(cur.apure.pe_bbl),   unit: '/bbl', delta: `${formatDeltaUsd(peDiffA)} vs ${prevShort}`, tone: peDiffA <= 0 ? 'emerald' : 'crimson' },
             ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
-              },
-              tooltip: {
-                ...COMMON_TOOLTIP,
-                callbacks: {
-                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
-                },
-              },
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
-            },
-          },
-        });
-      }
+            footer: 'Sin gastos administrativos · Base Cl. 38.2',
+          });
 
-      function initCapexChart() {
-        const ctx = document.getElementById('capexChart').getContext('2d');
-        capexChart = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels: MONTHS_13_CAPEX,
-            datasets: [
-              {
-                label: 'CPPH Barinas',
-                data: CAPEX_DATA.barinas,
-                backgroundColor: COLORS.navy,
-                borderRadius: 5,
-                maxBarThickness: 18,
-                order: 2,
-              },
-              {
-                label: 'CPPH Apure',
-                data: CAPEX_DATA.apure,
-                backgroundColor: COLORS.gold,
-                borderRadius: 5,
-                maxBarThickness: 18,
-                order: 2,
-              },
-              {
-                type: 'line',
-                label: 'General ($/bbl)',
-                data: CAPEX_DATA.general,
-                borderColor: COLORS.slate,
-                backgroundColor: COLORS.slate,
-                borderWidth: 2,
-                borderDash: [5, 4],
-                pointRadius: 3,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-                order: 1,
-              },
+          renderSingleCard('kpi-precio', {
+            label: 'Precio de Facturación',
+            dual: true,
+            items: [
+              { name: 'Barinas', dot: 'bg-colven-navy', val: formatCurrency(cur.barinas.precio_bbl), unit: '/bbl', delta: `${formatDeltaUsd(prDiffB)} vs ${prevShort}`, tone: prDiffB >= 0 ? 'emerald' : 'crimson' },
+              { name: 'Apure',   dot: 'bg-colven-gold', val: formatCurrency(cur.apure.precio_bbl),   unit: '/bbl', delta: `${formatDeltaUsd(prDiffA)} vs ${prevShort}`, tone: prDiffA >= 0 ? 'emerald' : 'crimson' },
             ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
-              },
-              tooltip: {
-                ...COMMON_TOOLTIP,
-                callbacks: {
-                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
-                },
-              },
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
-            },
-          },
-        });
-      }
-
-      function renderPeBridge(sub) {
-        const container = document.getElementById('peBridgeContainer');
-        const bridgeData = sub === 'barinas'
-          ? {
-              start: '$91.44',
-              end: '$84.26',
-              steps: [
-                { label: 'Precio', val: '-$7.24', tone: 'emerald' },
-                { label: 'OPEX', val: '+$0.22', tone: 'crimson' },
-                { label: 'CAPEX', val: '-$0.36', tone: 'emerald' },
-                { label: 'Factor A', val: '+$0.20', tone: 'crimson' },
-              ],
-            }
-          : {
-              start: '$58.45',
-              end: '$61.29',
-              steps: [
-                { label: 'Precio', val: '+$0.58', tone: 'crimson' },
-                { label: 'OPEX', val: '+$2.50', tone: 'crimson' },
-                { label: 'CAPEX', val: '+$0.65', tone: 'crimson' },
-                { label: 'Factor A', val: '-$0.87', tone: 'emerald' },
-              ],
-            };
-
-        const pills = bridgeData.steps.map(s => `
-          <span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${badgeClasses(s.tone)}">
-            ${s.label}: ${s.val}
-          </span>
-        `).join('');
-
-        container.innerHTML = `
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span class="font-bold text-colven-navy mr-0.5">Puente Sep → Oct:</span>
-            <span class="rounded-lg bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 tabular-nums">Sep ${bridgeData.start}</span>
-            <span class="text-slate-400">→</span>
-            ${pills}
-            <span class="text-slate-400">→</span>
-            <span class="rounded-lg bg-colven-navy px-2.5 py-0.5 font-bold text-white tabular-nums">Oct ${bridgeData.end}</span>
-          </div>
-        `;
-      }
-
-      function initBreakevenChart() {
-        const ctx = document.getElementById('breakevenChart').getContext('2d');
-        breakevenChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: MONTHS_10,
-            datasets: [
-              {
-                label: 'Precio Factura ($/bbl)',
-                data: PRICES_10.barinas,
-                borderColor: COLORS.gold,
-                backgroundColor: COLORS.goldAlpha,
-                borderWidth: 2.5,
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-                fill: false,
-              },
-              {
-                label: 'Breakeven / P.E. ($/bbl)',
-                data: BREAKEVEN_10.barinas,
-                borderColor: COLORS.navy,
-                backgroundColor: COLORS.navyAlpha,
-                borderWidth: 2.5,
-                borderDash: [5, 3],
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-                fill: false,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
-              },
-              tooltip: {
-                ...COMMON_TOOLTIP,
-                callbacks: {
-                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
-                  afterBody: (items) => {
-                    if (items.length >= 2) {
-                      const precio = items[0].parsed.y;
-                      const pe = items[1].parsed.y;
-                      const margen = precio - pe;
-                      const sign = margen >= 0 ? '+' : '';
-                      return `\n Margen (Precio - P.E.): ${sign}$${margen.toFixed(2)}/bbl`;
-                    }
-                    return '';
-                  },
-                },
-              },
-            },
-            scales: {
-              y: {
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
-            },
-          },
-        });
-        renderPeBridge('barinas');
-      }
-
-      function updateBreakevenSubcuenca(sub) {
-        currentPeSubcuenca = sub;
-        const btnBarinas = document.getElementById('peTabBarinas');
-        const btnApure = document.getElementById('peTabApure');
-
-        if (sub === 'barinas') {
-          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
-          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
-          breakevenChart.data.datasets[0].data = PRICES_10.barinas;
-          breakevenChart.data.datasets[1].data = BREAKEVEN_10.barinas;
+            footer: `Facturado ${curShort}: ${formatUsdMM(factMes)} (${formatInt(bblFactMes)} bbl inc.)`,
+          });
         } else {
-          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
-          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
-          breakevenChart.data.datasets[0].data = PRICES_10.apure;
-          breakevenChart.data.datasets[1].data = BREAKEVEN_10.apure;
+          const isB = scope === 'barinas';
+          const title = isB ? 'Barinas' : 'Apure';
+          const c = cur[scope];
+          const p = prev[scope];
+          const ref = isB ? m.ref_pdvsa_barinas : m.ref_pdvsa_apure;
+          const capNota = isB ? m.nota_capex_barinas : m.nota_capex_apure;
+
+          const liftDiff = c.lifting_bbl - p.lifting_bbl;
+          const liftPct = p.lifting_bbl ? (liftDiff / p.lifting_bbl) * 100 : 0;
+          const refGap = c.lifting_bbl - ref;
+
+          const capDiff = c.capex_bbl - p.capex_bbl;
+          const capPct = p.capex_bbl ? (capDiff / p.capex_bbl) * 100 : 0;
+
+          const peDiff = c.pe_bbl - p.pe_bbl;
+          const margen = c.precio_bbl - c.pe_bbl;
+          const prDiff = c.precio_bbl - p.precio_bbl;
+
+          renderSingleCard('kpi-lifting', {
+            label: `Lifting Cost · ${title}`,
+            value: formatCurrency(c.lifting_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(liftDiff)} vs ${prevShort} ${formatCurrency(p.lifting_bbl)} (${liftPct >= 0 ? '+' : ''}${liftPct.toFixed(1)}%)`,
+            badgeTone: liftDiff > 0 ? 'crimson' : 'emerald',
+            footer: `Ref. PDVSA: ${formatCurrency(ref)}/bbl (${formatDeltaUsd(refGap)} ${refGap <= 0 ? 'bajo ref.' : 'sobre ref.'})`,
+            footerHighlight: refGap <= 0 ? 'emerald' : null,
+          });
+
+          renderSingleCard('kpi-capex', {
+            label: `CAPEX por Barril · ${title}`,
+            value: formatCurrency(c.capex_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(capDiff)} vs ${prevShort} ${formatCurrency(p.capex_bbl)} (${capPct >= 0 ? '+' : ''}${capPct.toFixed(1)}%)`,
+            badgeTone: capDiff > 0 ? 'amber' : 'emerald',
+            footer: `Monto ${curShort}: ${formatUsd(c.capex_usd)} (${capNota})`,
+          });
+
+          renderSingleCard('kpi-breakeven', {
+            label: `Breakeven · ${title}`,
+            value: formatCurrency(c.pe_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(peDiff)} vs ${prevShort} ${formatCurrency(p.pe_bbl)}`,
+            badgeTone: peDiff <= 0 ? 'emerald' : 'crimson',
+            footer: `Factor A: ${c.factor_a.toFixed(3)} · Margen vs Factura: ${formatMargin(margen)}/bbl`,
+            footerHighlight: margen >= 0 ? 'emerald' : null,
+          });
+
+          renderSingleCard('kpi-precio', {
+            label: `Precio Factura · ${title}`,
+            value: formatCurrency(c.precio_bbl),
+            unit: '/bbl',
+            badge: `${formatDeltaUsd(prDiff)} vs ${prevShort} ${formatCurrency(p.precio_bbl)}`,
+            badgeTone: prDiff >= 0 ? 'emerald' : 'crimson',
+            footer: `Factura N° ${c.factura}: ${formatUsd(c.facturado_usd)} (${formatInt(c.bbl_facturados)} bbl)`,
+          });
         }
-        breakevenChart.update();
-        renderPeBridge(sub);
-      }
-
-      function initPricesChart() {
-        const ctx = document.getElementById('pricesChart').getContext('2d');
-        pricesChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: MONTHS_10,
-            datasets: [
-              {
-                label: 'Barinas (Merey 16)',
-                data: PRICES_10.barinas,
-                borderColor: COLORS.navy,
-                backgroundColor: COLORS.navy,
-                borderWidth: 2.8,
-                pointRadius: 3.5,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-              },
-              {
-                label: 'Apure (Mesa 30)',
-                data: PRICES_10.apure,
-                borderColor: COLORS.gold,
-                backgroundColor: COLORS.gold,
-                borderWidth: 2.8,
-                pointRadius: 3.5,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.28,
-              },
-              {
-                label: 'Dated Brent (PCAAS00)',
-                data: PRICES_10.brent,
-                borderColor: COLORS.brent,
-                backgroundColor: COLORS.brent,
-                borderWidth: 1.6,
-                borderDash: [4, 4],
-                pointRadius: 2,
-                tension: 0.28,
-                hidden: !showPlattsMarkers,
-              },
-              {
-                label: 'Mars (AAMBR00)',
-                data: PRICES_10.mars,
-                borderColor: COLORS.mars,
-                backgroundColor: COLORS.mars,
-                borderWidth: 1.6,
-                borderDash: [4, 4],
-                pointRadius: 2,
-                tension: 0.28,
-                hidden: !showPlattsMarkers,
-              },
-              {
-                label: 'Dubai (PCAAT00)',
-                data: PRICES_10.dubai,
-                borderColor: COLORS.dubai,
-                backgroundColor: COLORS.dubai,
-                borderWidth: 1.6,
-                borderDash: [4, 4],
-                pointRadius: 2,
-                tension: 0.28,
-                hidden: !showPlattsMarkers,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 14, font: { size: 11, weight: '500' } },
-              },
-              tooltip: {
-                ...COMMON_TOOLTIP,
-                callbacks: {
-                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
-                },
-              },
-            },
-            scales: {
-              y: {
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
-            },
-          },
-        });
       }
 
       // =========================================================================
-      // 3B. PDVSA FACTURACIÓN, COBRANZA Y PÉRDIDA CAMBIARIA
+      // 3. PDVSA KPI CARDS
       // =========================================================================
-      function formatUsd(n) {
-        return '$' + Math.round(n).toLocaleString('en-US');
-      }
-
-      function formatUsdMM(n) {
-        return '$' + (n / 1e6).toFixed(2) + ' MM';
-      }
-
       function renderPdvsaKpiCards(scope) {
-        const sumMonto = (arr) => arr.reduce((s, r) => s + r.monto, 0);
-        const sumBbl   = (arr) => arr.reduce((s, r) => s + r.bbl, 0);
-
-        const totalB = sumMonto(FACTURACION_MENSUAL.barinas);
-        const totalA = sumMonto(FACTURACION_MENSUAL.apure);
+        const totalB = BILLING_MONTHS.reduce((s, r) => s + (r.barinas.facturado_usd || 0), 0);
+        const totalA = BILLING_MONTHS.reduce((s, r) => s + (r.apure.facturado_usd || 0), 0);
         const totalAll = totalB + totalA;
-        const bblB = sumBbl(FACTURACION_MENSUAL.barinas);
-        const bblA = sumBbl(FACTURACION_MENSUAL.apure);
-        const octB = FACTURACION_MENSUAL.barinas[9].monto;
-        const octA = FACTURACION_MENSUAL.apure[9].monto;
+        const bblB = BILLING_MONTHS.reduce((s, r) => s + (r.barinas.bbl_facturados || 0), 0);
+        const bblA = BILLING_MONTHS.reduce((s, r) => s + (r.apure.bbl_facturados || 0), 0);
+        const lastBill = BILLING_MONTHS[BILLING_MONTHS.length - 1];
+        const lastB = lastBill.barinas.facturado_usd || 0;
+        const lastA = lastBill.apure.facturado_usd || 0;
+        const pos = DATA.posicion_pdvsa;
 
-        // Card 1: Facturado Acumulado (Ene–Oct)
-        let factCard;
         if (scope === 'barinas') {
-          factCard = {
+          renderSingleCard('kpi-fact-acum', {
             label: 'Facturado PDVSA · Barinas',
             value: '$' + (totalB / 1e6).toFixed(2),
             unit: 'MM US$',
-            badge: `Oct 26: $${(octB / 1e6).toFixed(2)} MM (${((totalB / totalAll) * 100).toFixed(1)}% del total)`,
+            badge: `${lastBill.label}: ${formatUsdMM(lastB)} (${((totalB / totalAll) * 100).toFixed(1)}% del total)`,
             badgeTone: 'amber',
-            footer: `${formatInt(bblB)} bbl incrementales facturados (Ene–Oct)`,
-          };
+            footer: `${formatInt(bblB)} bbl incrementales facturados`,
+          });
           document.getElementById('factTotalBadge').textContent = `Barinas: ${formatUsdMM(totalB)}`;
         } else if (scope === 'apure') {
-          factCard = {
+          renderSingleCard('kpi-fact-acum', {
             label: 'Facturado PDVSA · Apure',
             value: '$' + (totalA / 1e6).toFixed(2),
             unit: 'MM US$',
-            badge: `Oct 26: $${(octA / 1e6).toFixed(2)} MM (${((totalA / totalAll) * 100).toFixed(1)}% del total)`,
+            badge: `${lastBill.label}: ${formatUsdMM(lastA)} (${((totalA / totalAll) * 100).toFixed(1)}% del total)`,
             badgeTone: 'emerald',
-            footer: `${formatInt(bblA)} bbl incrementales facturados (Ene–Oct)`,
-          };
+            footer: `${formatInt(bblA)} bbl incrementales facturados`,
+          });
           document.getElementById('factTotalBadge').textContent = `Apure: ${formatUsdMM(totalA)}`;
         } else {
-          factCard = {
-            label: 'Facturado PDVSA · Ene–Oct',
+          renderSingleCard('kpi-fact-acum', {
+            label: 'Facturado PDVSA · Acumulado',
             value: '$' + (totalAll / 1e6).toFixed(2),
             unit: 'MM US$',
             badge: `Apure ${((totalA / totalAll) * 100).toFixed(1)}% · Barinas ${((totalB / totalAll) * 100).toFixed(1)}%`,
             badgeTone: 'amber',
-            footer: `${formatInt(bblB + bblA)} bbl incrementales · Oct 26: $${((octB + octA) / 1e6).toFixed(2)} MM`,
-          };
+            footer: `${formatInt(bblB + bblA)} bbl incrementales · ${lastBill.label}: ${formatUsdMM(lastB + lastA)}`,
+          });
           document.getElementById('factTotalBadge').textContent = `Acum: ${formatUsdMM(totalAll)}`;
         }
-        renderSingleCard('kpi-fact-acum', factCard);
 
-        // Card 2: Cobrado de lo Facturado (al 04/11)
         const cobRows = scope === 'consolidado'
-          ? COBRANZA_FACTURAS
-          : COBRANZA_FACTURAS.filter(r => r.subcuenca.toLowerCase() === scope);
+          ? DATA.cobranza_facturas
+          : DATA.cobranza_facturas.filter(r => r.subcuenca.toLowerCase() === scope);
         const cobFactSub = cobRows.reduce((s, r) => s + r.monto, 0);
         const cobPagSub  = cobRows.reduce((s, r) => s + r.cobrado, 0);
         const cobSaldoSub = cobRows.reduce((s, r) => s + r.saldo, 0);
@@ -1358,230 +825,307 @@
           ? conSaldoSub.reduce((s, r) => s + r.saldo * r.dias, 0) / conSaldoSub.reduce((s, r) => s + r.saldo, 0)
           : 0;
 
-        let cobCard;
         if (scope === 'consolidado') {
-          const pctBcv  = (POSICION_PDVSA.cobradoBcv / POSICION_PDVSA.facturado) * 100;
-          const pctReal = (POSICION_PDVSA.cobradoFinal / POSICION_PDVSA.facturado) * 100;
-          cobCard = {
-            label: 'Cobrado Facturado · al 04/11',
+          const pctBcv  = (pos.cobrado_bcv / pos.facturado) * 100;
+          const pctReal = (pos.cobrado_final / pos.facturado) * 100;
+          renderSingleCard('kpi-cobrado-pct', {
+            label: `Cobrado Facturado · al ${pos.corte.slice(0, 5)}`,
             value: pctBcv.toFixed(1) + '%',
             unit: 'tasa BCV',
             badge: `Conversión real a caja: ${pctReal.toFixed(1)}%`,
             badgeTone: 'emerald',
-            footer: `${formatUsdMM(POSICION_PDVSA.cobradoBcv)} BCV / ${formatUsdMM(POSICION_PDVSA.cobradoFinal)} reales (de $52.01 MM)`,
-          };
+            footer: `${formatUsdMM(pos.cobrado_bcv)} BCV / ${formatUsdMM(pos.cobrado_final)} reales (de ${formatUsdMM(pos.facturado)})`,
+          });
+          renderSingleCard('kpi-posicion-neta', {
+            label: `Posición Neta PDVSA · ${pos.corte.slice(0, 5)}`,
+            value: '$' + (pos.posicion_neta / 1e6).toFixed(2),
+            unit: 'MM US$',
+            badge: `CxC ${formatUsdMM(pos.cxc_bruto)} − Recobros CxP ${formatUsdMM(pos.cxp_recobros)}`,
+            badgeTone: 'amber',
+            footer: `Antigüedad saldo: ${Math.round(diasPondSub)} días · ${pos.cxp_docs} docs CxP sin ejecutar`,
+          });
         } else {
-          const pctSub = (cobPagSub / cobFactSub) * 100;
+          const pctSub = cobFactSub ? (cobPagSub / cobFactSub) * 100 : 0;
           const subTitle = scope === 'barinas' ? 'Barinas' : 'Apure';
-          cobCard = {
+          renderSingleCard('kpi-cobrado-pct', {
             label: `Cobrado Facturas · ${subTitle}`,
             value: pctSub.toFixed(1) + '%',
             unit: 'identificado',
             badge: `Cobrado: ${formatUsdMM(cobPagSub)} de ${formatUsdMM(cobFactSub)}`,
             badgeTone: pctSub >= 50 ? 'emerald' : 'amber',
-            footer: 'Excluye $2.50 MM pagados sin factura identificada (global)',
-          };
-        }
-        renderSingleCard('kpi-cobrado-pct', cobCard);
-
-        // Card 3: Posición Neta / Saldo por Cobrar (CxC)
-        let posCard;
-        if (scope === 'consolidado') {
-          posCard = {
-            label: 'Posición Neta PDVSA · 04/11',
-            value: '$' + (POSICION_PDVSA.posicionNeta / 1e6).toFixed(2),
-            unit: 'MM US$',
-            badge: `CxC $31.12 MM − Recobros CxP $17.70 MM`,
-            badgeTone: 'amber',
-            footer: `Antigüedad saldo: ${Math.round(diasPondSub)} días · 16 docs CxP sin ejecutar`,
-          };
-        } else {
-          const subTitle = scope === 'barinas' ? 'Barinas' : 'Apure';
-          posCard = {
+            footer: `Excluye ${formatUsdMM(pos.pagos_sin_factura)} pagados sin factura identificada (global)`,
+          });
+          renderSingleCard('kpi-posicion-neta', {
             label: `Saldo por Cobrar · ${subTitle}`,
             value: '$' + (cobSaldoSub / 1e6).toFixed(2),
             unit: 'MM US$',
             badge: `Antigüedad ponderada: ${Math.round(diasPondSub)} días`,
             badgeTone: 'crimson',
-            footer: 'Recobros CxP ($17.70 MM) se concilian a nivel consolidado',
-          };
+            footer: `Recobros CxP (${formatUsdMM(pos.cxp_recobros)}) se concilian a nivel consolidado`,
+          });
         }
-        renderSingleCard('kpi-posicion-neta', posCard);
 
-        // Card 4: Pérdida Cambiaria (Jun–Oct 2026)
-        const fxPct = (POSICION_PDVSA.perdidaCambiaria / POSICION_PDVSA.cobradoBcv) * 100;
-        const lastFx = PERDIDA_CAMBIARIA[PERDIDA_CAMBIARIA.length - 1];
+        const fxPct = (pos.perdida_cambiaria / pos.cobrado_bcv) * 100;
+        const lastFx = DATA.perdida_cambiaria[DATA.perdida_cambiaria.length - 1];
         renderSingleCard('kpi-fx-loss', {
-          label: 'Pérdida Cambiaria · Jun–Oct',
+          label: 'Pérdida Cambiaria · Abonos',
           value: fxPct.toFixed(1) + '%',
           unit: 'sobre BCV',
-          badge: `-$${(POSICION_PDVSA.perdidaCambiaria / 1e6).toFixed(2)} MM en 13 abonos`,
+          badge: `-${formatUsdMM(pos.perdida_cambiaria)} en ${DATA.perdida_cambiaria.length} abonos`,
           badgeTone: 'crimson',
-          footer: `Último abono (${lastFx.label}): ${lastFx.perdidaPct.toFixed(1)}% · Tasa ${lastFx.tasaBcv.toFixed(0)} → ${lastFx.tasaFinal.toFixed(0)} Bs/$`,
+          footer: `Último abono (${lastFx.label}): ${lastFx.perdida_pct.toFixed(1)}% · Tasa ${lastFx.tasa_bcv.toFixed(0)} → ${lastFx.tasa_final.toFixed(0)} Bs/$`,
         });
       }
 
-      function initFacturacionChart() {
-        const ctx = document.getElementById('facturacionChart').getContext('2d');
-        const barinasMM = FACTURACION_MENSUAL.barinas.map(r => +(r.monto / 1e6).toFixed(3));
-        const apureMM   = FACTURACION_MENSUAL.apure.map(r => +(r.monto / 1e6).toFixed(3));
-        const totalMM   = MONTHS_10.map((_, i) => +((FACTURACION_MENSUAL.barinas[i].monto + FACTURACION_MENSUAL.apure[i].monto) / 1e6).toFixed(3));
+      // =========================================================================
+      // 4. CHARTS INITIALIZATION
+      // =========================================================================
+      function destroyCharts() {
+        [liftingChart, capexChart, breakevenChart, pricesChart, facturacionChart, fxLossChart]
+          .filter(Boolean).forEach(ch => ch.destroy());
+      }
 
-        facturacionChart = new Chart(ctx, {
-          type: 'bar',
+      function initAllCharts() {
+        destroyCharts();
+        const m = DATA.meta;
+        const allLabels = DATA.meses.map(r => r.label);
+        const liftingLabels = DATA.meses.map(r => r.validado ? r.label + '*' : r.label);
+        const billLabels = BILLING_MONTHS.map(r => r.label);
+
+        // 1. Lifting Cost Chart
+        liftingChart = new Chart(document.getElementById('liftingChart').getContext('2d'), {
+          type: 'line',
           data: {
-            labels: MONTHS_10,
+            labels: liftingLabels,
             datasets: [
-              {
-                label: 'CPPH Barinas',
-                data: barinasMM,
-                backgroundColor: COLORS.navy,
-                borderRadius: 5,
-                maxBarThickness: 20,
-                order: 2,
-              },
-              {
-                label: 'CPPH Apure',
-                data: apureMM,
-                backgroundColor: COLORS.gold,
-                borderRadius: 5,
-                maxBarThickness: 20,
-                order: 2,
-              },
-              {
-                type: 'line',
-                label: 'Total Consolidado (MM US$)',
-                data: totalMM,
-                borderColor: COLORS.slate,
-                backgroundColor: COLORS.slate,
-                borderWidth: 2,
-                borderDash: [5, 4],
-                pointRadius: 3,
-                pointBackgroundColor: '#FFFFFF',
-                pointBorderWidth: 2,
-                tension: 0.25,
-                order: 1,
-              },
+              { label: 'CPPH Barinas', data: DATA.meses.map(r => r.barinas.lifting_bbl), borderColor: COLORS.navy, backgroundColor: COLORS.navy, borderWidth: 2.5, pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28 },
+              { label: 'CPPH Apure', data: DATA.meses.map(r => r.apure.lifting_bbl), borderColor: COLORS.gold, backgroundColor: COLORS.gold, borderWidth: 2.5, pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28 },
+              { label: 'General', data: DATA.meses.map(r => r.general.lifting_bbl), borderColor: COLORS.slate, backgroundColor: COLORS.slate, borderWidth: 1.8, borderDash: [4, 4], pointRadius: 2.5, tension: 0.28 },
+              { label: `Ref. PDVSA Barinas ($${m.ref_pdvsa_barinas.toFixed(2)})`, data: Array(DATA.meses.length).fill(m.ref_pdvsa_barinas), borderColor: 'rgba(15, 27, 61, 0.4)', borderWidth: 1.4, borderDash: [6, 5], pointRadius: 0, fill: false },
+              { label: `Ref. PDVSA Apure ($${m.ref_pdvsa_apure.toFixed(2)})`, data: Array(DATA.meses.length).fill(m.ref_pdvsa_apure), borderColor: 'rgba(200, 155, 60, 0.6)', borderWidth: 1.4, borderDash: [6, 5], pointRadius: 0, fill: false },
             ],
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } },
-              },
+              legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } } },
+              tooltip: { ...COMMON_TOOLTIP, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl` } },
+            },
+            scales: {
+              y: { beginAtZero: true, border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
+            },
+          },
+        });
+
+        // 2. CAPEX Chart
+        capexChart = new Chart(document.getElementById('capexChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: allLabels,
+            datasets: [
+              { label: 'CPPH Barinas', data: DATA.meses.map(r => r.barinas.capex_bbl), backgroundColor: COLORS.navy, borderRadius: 5, maxBarThickness: 18, order: 2 },
+              { label: 'CPPH Apure', data: DATA.meses.map(r => r.apure.capex_bbl), backgroundColor: COLORS.gold, borderRadius: 5, maxBarThickness: 18, order: 2 },
+              { type: 'line', label: 'General ($/bbl)', data: DATA.meses.map(r => r.general.capex_bbl), borderColor: COLORS.slate, backgroundColor: COLORS.slate, borderWidth: 2, borderDash: [5, 4], pointRadius: 3, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28, order: 1 },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } } },
+              tooltip: { ...COMMON_TOOLTIP, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl` } },
+            },
+            scales: {
+              y: { beginAtZero: true, border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
+            },
+          },
+        });
+
+        // 3. Breakeven Chart
+        breakevenChart = new Chart(document.getElementById('breakevenChart').getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: billLabels,
+            datasets: [
+              { label: 'Precio Factura ($/bbl)', data: BILLING_MONTHS.map(r => r.barinas.precio_bbl), borderColor: COLORS.gold, backgroundColor: COLORS.goldAlpha, borderWidth: 2.5, pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28, fill: false },
+              { label: 'Breakeven / P.E. ($/bbl)', data: BILLING_MONTHS.map(r => r.barinas.pe_bbl), borderColor: COLORS.navy, backgroundColor: COLORS.navyAlpha, borderWidth: 2.5, borderDash: [5, 3], pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28, fill: false },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } } },
               tooltip: {
                 ...COMMON_TOOLTIP,
                 callbacks: {
-                  label: (ctx) => {
-                    const idx = ctx.dataIndex;
-                    if (ctx.datasetIndex === 0) {
-                      const r = FACTURACION_MENSUAL.barinas[idx];
-                      return ` Barinas (Fact. ${r.factura}): ${formatUsd(r.monto)} · ${formatInt(r.bbl)} bbl`;
+                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl`,
+                  afterBody: (items) => {
+                    if (items.length >= 2) {
+                      const margen = items[0].parsed.y - items[1].parsed.y;
+                      return `\n Margen (Precio - P.E.): ${formatMargin(margen)}/bbl`;
                     }
-                    if (ctx.datasetIndex === 1) {
-                      const r = FACTURACION_MENSUAL.apure[idx];
-                      return ` Apure (Fact. ${r.factura}): ${formatUsd(r.monto)} · ${formatInt(r.bbl)} bbl`;
-                    }
-                    const tot = FACTURACION_MENSUAL.barinas[idx].monto + FACTURACION_MENSUAL.apure[idx].monto;
-                    return ` Total mes: ${formatUsd(tot)} ($${(tot / 1e6).toFixed(2)} MM)`;
+                    return '';
                   },
                 },
               },
             },
             scales: {
-              y: {
-                beginAtZero: true,
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v + 'M' },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
+              y: { border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
             },
           },
         });
-      }
+        renderPeBridge(currentPeSubcuenca);
 
-      function initFxLossChart() {
-        const ctx = document.getElementById('fxLossChart').getContext('2d');
-        const labels = PERDIDA_CAMBIARIA.map(r => r.label);
-        const vals   = PERDIDA_CAMBIARIA.map(r => r.perdidaPct);
-        const colors = PERDIDA_CAMBIARIA.map(r => r.perdidaPct >= 20 ? COLORS.crimson : COLORS.gold);
-
-        fxLossChart = new Chart(ctx, {
-          type: 'bar',
+        // 4. Prices vs PLATTS Chart
+        pricesChart = new Chart(document.getElementById('pricesChart').getContext('2d'), {
+          type: 'line',
           data: {
-            labels,
+            labels: billLabels,
             datasets: [
-              {
-                label: 'Pérdida cambiaria (%)',
-                data: vals,
-                backgroundColor: colors,
-                borderRadius: 5,
-                maxBarThickness: 26,
-              },
+              { label: 'Barinas (Merey 16)', data: BILLING_MONTHS.map(r => r.barinas.precio_bbl), borderColor: COLORS.navy, backgroundColor: COLORS.navy, borderWidth: 2.8, pointRadius: 3.5, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28 },
+              { label: 'Apure (Mesa 30)', data: BILLING_MONTHS.map(r => r.apure.precio_bbl), borderColor: COLORS.gold, backgroundColor: COLORS.gold, borderWidth: 2.8, pointRadius: 3.5, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.28 },
+              { label: 'Dated Brent (PCAAS00)', data: BILLING_MONTHS.map(r => r.platts.brent), borderColor: COLORS.brent, backgroundColor: COLORS.brent, borderWidth: 1.6, borderDash: [4, 4], pointRadius: 2, tension: 0.28, hidden: !showPlattsMarkers },
+              { label: 'Mars (AAMBR00)', data: BILLING_MONTHS.map(r => r.platts.mars), borderColor: COLORS.mars, backgroundColor: COLORS.mars, borderWidth: 1.6, borderDash: [4, 4], pointRadius: 2, tension: 0.28, hidden: !showPlattsMarkers },
+              { label: 'Dubai (PCAAT00)', data: BILLING_MONTHS.map(r => r.platts.dubai), borderColor: COLORS.dubai, backgroundColor: COLORS.dubai, borderWidth: 1.6, borderDash: [4, 4], pointRadius: 2, tension: 0.28, hidden: !showPlattsMarkers },
             ],
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 14, font: { size: 11, weight: '500' } } },
+              tooltip: { ...COMMON_TOOLTIP, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}/bbl` } },
+            },
+            scales: {
+              y: { border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
+            },
+          },
+        });
+
+        // 5. Facturación Mensual a PDVSA
+        facturacionChart = new Chart(document.getElementById('facturacionChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: billLabels,
+            datasets: [
+              { label: 'CPPH Barinas', data: BILLING_MONTHS.map(r => +(r.barinas.facturado_usd / 1e6).toFixed(3)), backgroundColor: COLORS.navy, borderRadius: 5, maxBarThickness: 20, order: 2 },
+              { label: 'CPPH Apure', data: BILLING_MONTHS.map(r => +(r.apure.facturado_usd / 1e6).toFixed(3)), backgroundColor: COLORS.gold, borderRadius: 5, maxBarThickness: 20, order: 2 },
+              { type: 'line', label: 'Total Consolidado (MM US$)', data: BILLING_MONTHS.map(r => +((r.barinas.facturado_usd + r.apure.facturado_usd) / 1e6).toFixed(3)), borderColor: COLORS.slate, backgroundColor: COLORS.slate, borderWidth: 2, borderDash: [5, 4], pointRadius: 3, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, tension: 0.25, order: 1 },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 16, font: { size: 11, weight: '500' } } },
+              tooltip: {
+                ...COMMON_TOOLTIP,
+                callbacks: {
+                  label: (ctx) => {
+                    const mObj = BILLING_MONTHS[ctx.dataIndex];
+                    if (ctx.datasetIndex === 0) return ` Barinas (Fact. ${mObj.barinas.factura}): ${formatUsd(mObj.barinas.facturado_usd)} · ${formatInt(mObj.barinas.bbl_facturados)} bbl`;
+                    if (ctx.datasetIndex === 1) return ` Apure (Fact. ${mObj.apure.factura}): ${formatUsd(mObj.apure.facturado_usd)} · ${formatInt(mObj.apure.bbl_facturados)} bbl`;
+                    const tot = mObj.barinas.facturado_usd + mObj.apure.facturado_usd;
+                    return ` Total mes: ${formatUsd(tot)} (${formatUsdMM(tot)})`;
+                  },
+                },
+              },
+            },
+            scales: {
+              y: { beginAtZero: true, border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => '$' + v + 'M' } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
+            },
+          },
+        });
+
+        // 6. Pérdida Cambiaria Chart
+        fxLossChart = new Chart(document.getElementById('fxLossChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: DATA.perdida_cambiaria.map(r => r.label),
+            datasets: [
+              { label: 'Pérdida cambiaria (%)', data: DATA.perdida_cambiaria.map(r => r.perdida_pct), backgroundColor: DATA.perdida_cambiaria.map(r => r.perdida_pct >= 20 ? COLORS.crimson : COLORS.gold), borderRadius: 5, maxBarThickness: 26 },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
             plugins: {
               legend: { display: false },
               tooltip: {
                 ...COMMON_TOOLTIP,
                 callbacks: {
-                  title: (items) => {
-                    const r = PERDIDA_CAMBIARIA[items[0].dataIndex];
-                    return `Abono del ${r.label}/2026`;
-                  },
+                  title: (items) => { const r = DATA.perdida_cambiaria[items[0].dataIndex]; return `Abono del ${r.label}/${r.fecha.slice(0, 4)}`; },
                   label: (ctx) => {
-                    const r = PERDIDA_CAMBIARIA[ctx.dataIndex];
+                    const r = DATA.perdida_cambiaria[ctx.dataIndex];
                     return [
-                      ` Recibido (BCV): ${formatUsd(r.usdBcv)} (tasa ${r.tasaBcv.toFixed(2)})`,
-                      ` Tasa final: ${formatUsd(r.usdFinal)} (tasa ${r.tasaFinal.toFixed(2)})`,
-                      ` Pérdida: -${formatUsd(r.perdidaUsd)} (${r.perdidaPct.toFixed(1)}%)`,
+                      ` Recibido (BCV): ${formatUsd(r.usd_bcv)} (tasa ${r.tasa_bcv.toFixed(2)})`,
+                      ` Tasa final: ${formatUsd(r.usd_final)} (tasa ${r.tasa_final.toFixed(2)})`,
+                      ` Pérdida: -${formatUsd(r.perdida_usd)} (${r.perdida_pct.toFixed(1)}%)`,
                     ];
                   },
                 },
               },
             },
             scales: {
-              y: {
-                beginAtZero: true,
-                suggestedMax: 30,
-                border: { display: false },
-                grid: COMMON_GRID,
-                ticks: { padding: 8, font: { size: 11 }, callback: (v) => v + '%' },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { padding: 6, font: { size: 11 } },
-              },
+              y: { beginAtZero: true, suggestedMax: 30, border: { display: false }, grid: COMMON_GRID, ticks: { padding: 8, font: { size: 11 }, callback: (v) => v + '%' } },
+              x: { border: { display: false }, grid: { display: false }, ticks: { padding: 6, font: { size: 11 } } },
             },
           },
         });
       }
 
+      function renderPeBridge(sub) {
+        const container = document.getElementById('peBridgeContainer');
+        const cur = BILLING_MONTHS[BILLING_MONTHS.length - 1];
+        const prev = BILLING_MONTHS[BILLING_MONTHS.length - 2];
+        const p = DATA.puente_pe;
+        const steps = p && p[sub] ? p[sub] : [];
+
+        const pills = steps.map(s => {
+          const tone = s.val <= 0 ? 'emerald' : 'crimson';
+          return `<span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${badgeClasses(tone)}">${s.label}: ${formatDeltaUsd(s.val)}</span>`;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="font-bold text-colven-navy mr-0.5">Puente ${p.mes_anterior} → ${p.mes_actual}:</span>
+            <span class="rounded-lg bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 tabular-nums">${p.mes_anterior} ${formatCurrency(prev[sub].pe_bbl)}</span>
+            <span class="text-slate-400">→</span>
+            ${pills}
+            <span class="text-slate-400">→</span>
+            <span class="rounded-lg bg-colven-navy px-2.5 py-0.5 font-bold text-white tabular-nums">${p.mes_actual} ${formatCurrency(cur[sub].pe_bbl)}</span>
+          </div>
+        `;
+      }
+
+      function updateBreakevenSubcuenca(sub) {
+        currentPeSubcuenca = sub;
+        const btnBarinas = document.getElementById('peTabBarinas');
+        const btnApure = document.getElementById('peTabApure');
+        if (sub === 'barinas') {
+          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
+          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
+        } else {
+          btnApure.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-colven-navy text-white shadow-sm';
+          btnBarinas.className = 'pe-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-colven-navy';
+        }
+        breakevenChart.data.datasets[0].data = BILLING_MONTHS.map(r => r[sub].precio_bbl);
+        breakevenChart.data.datasets[1].data = BILLING_MONTHS.map(r => r[sub].pe_bbl);
+        breakevenChart.update();
+        renderPeBridge(sub);
+      }
+
+      // =========================================================================
+      // 5. TABLES (COBRANZA + DETALLE MENSUAL)
+      // =========================================================================
       function renderCobranzaTable() {
         const tbody = document.getElementById('cobranzaTableBody');
         const strip = document.getElementById('cobranzaSummaryStrip');
 
-        let filtered = COBRANZA_FACTURAS.slice();
-        if (currentScope !== 'consolidado') {
-          filtered = filtered.filter(r => r.subcuenca.toLowerCase() === currentScope);
-        }
-        if (currentCobranzaEstado !== 'todas') {
-          filtered = filtered.filter(r => r.estado === currentCobranzaEstado);
-        }
+        let filtered = DATA.cobranza_facturas.slice();
+        if (currentScope !== 'consolidado') filtered = filtered.filter(r => r.subcuenca.toLowerCase() === currentScope);
+        if (currentCobranzaEstado !== 'todas') filtered = filtered.filter(r => r.estado === currentCobranzaEstado);
         filtered.sort((a, b) => b.saldo - a.saldo);
 
         const sumFact  = filtered.reduce((s, r) => s + r.monto, 0);
@@ -1615,80 +1159,65 @@
           return `
             <tr class="even:bg-slate-50/40 hover:bg-slate-100/60 transition-colors">
               <td class="px-4 py-2.5 font-semibold text-colven-navy tabular-nums whitespace-nowrap">${r.factura}</td>
-              <td class="px-3.5 py-2.5 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                  <span class="h-2 w-2 rounded-full ${subDot}"></span>${r.subcuenca}
-                </span>
-              </td>
+              <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="h-2 w-2 rounded-full ${subDot}"></span>${r.subcuenca}</span></td>
               <td class="px-3.5 py-2.5 text-slate-700 whitespace-nowrap">${r.mes}</td>
               <td class="px-3.5 py-2.5 text-slate-500 tabular-nums whitespace-nowrap">${r.emision}</td>
               <td class="px-3.5 py-2.5 text-right tabular-nums text-slate-800 font-medium">${formatUsd(r.monto)}</td>
               <td class="px-3.5 py-2.5 text-right tabular-nums text-colven-emerald font-medium">${r.cobrado > 0 ? formatUsd(r.cobrado) : '—'}</td>
               <td class="px-3.5 py-2.5 text-right tabular-nums font-semibold ${r.saldo > 100000 ? 'text-colven-crimson' : 'text-slate-700'}">${formatUsd(r.saldo)}</td>
               <td class="px-3.5 py-2.5 text-right tabular-nums text-slate-600">${r.estado === 'Pagada' ? '—' : r.dias + ' d'}</td>
-              <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${pillCls}">${r.estado}</span>
-              </td>
+              <td class="px-4 py-2.5 text-center whitespace-nowrap"><span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${pillCls}">${r.estado}</span></td>
             </tr>
           `;
         }).join('');
       }
 
-      function exportCobranzaCsv() {
-        try {
-          const headers = ['Factura', 'Subcuenca', 'Mes Producción', 'Emisión', 'Facturado (US$)', 'Cobrado BCV (US$)', 'Saldo Pendiente (US$)', 'Días desde Emisión', 'Estado'];
-          const lines = [headers.join(',')];
-          const rows = COBRANZA_FACTURAS.slice().sort((a, b) => b.saldo - a.saldo);
-          rows.forEach(r => {
-            lines.push([
-              r.factura,
-              r.subcuenca,
-              r.mes,
-              r.emision,
-              r.monto.toFixed(2),
-              r.cobrado.toFixed(2),
-              r.saldo.toFixed(2),
-              r.estado === 'Pagada' ? '' : r.dias,
-              r.estado,
-            ].join(','));
-          });
-          const csvContent = '\uFEFF' + lines.join('\n');
-          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.setAttribute('href', url);
-          link.setAttribute('download', 'COLVEN_Facturacion_Cobranza_PDVSA_2026.csv');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-          showToast('Archivo CSV descargado: COLVEN_Facturacion_Cobranza_PDVSA_2026.csv');
-        } catch (err) {
-          console.error('Error exportando CSV de cobranza:', err);
-          showToast('No se pudo exportar el archivo CSV de facturas.');
-        }
+      function buildTableRows() {
+        const tbody = document.getElementById('kpiTableBody');
+        tbody.innerHTML = BILLING_MONTHS.map((r, i) => {
+          const marB = r.barinas.precio_bbl - r.barinas.pe_bbl;
+          const marA = r.apure.precio_bbl - r.apure.pe_bbl;
+          const isLast = i === BILLING_MONTHS.length - 1;
+          const rowBg = isLast ? 'bg-amber-50/70 font-semibold' : 'even:bg-slate-50/40 hover:bg-slate-100/60';
+          const stickyBg = isLast ? 'bg-amber-50 border-l-[3px] border-l-colven-gold' : 'bg-white';
+          const marBClass = marB >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
+          const marAClass = marA >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
+          return `
+            <tr class="${rowBg} transition-colors">
+              <td class="sticky left-0 z-[5] ${stickyBg} px-4 py-3 text-left font-semibold text-colven-navy whitespace-nowrap border-r border-slate-100">
+                ${r.label}${r.validado && isLast ? ' <span class="ml-1.5 inline-block rounded-md bg-colven-gold/25 border border-colven-gold/40 px-1.5 py-0.5 text-[10px] font-bold text-colven-navy">VAL</span>' : ''}
+              </td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatInt(r.barinas.produccion_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatInt(r.apure.produccion_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800">${formatCurrency(r.barinas.lifting_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800 border-r border-slate-100">${formatCurrency(r.apure.lifting_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(r.barinas.capex_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(r.apure.capex_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy">${formatCurrency(r.barinas.precio_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy border-r border-slate-100">${formatCurrency(r.apure.precio_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(r.barinas.pe_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(r.apure.pe_bbl)}</td>
+              <td class="px-3.5 py-3 text-right tabular-nums ${marBClass}">${formatMargin(marB)}</td>
+              <td class="px-4 py-3 text-right tabular-nums ${marAClass}">${formatMargin(marA)}</td>
+            </tr>
+          `;
+        }).join('');
       }
 
       // =========================================================================
-      // 4. GLOBAL SCOPE FILTERING (CONSOLIDADO / BARINAS / APURE)
+      // 6. GLOBAL SCOPE FILTER & EXPORTS
       // =========================================================================
       function applyGlobalScope(scope) {
         currentScope = scope;
-
-        // Update Top Pill Styling
         document.querySelectorAll('.subcuenca-btn').forEach(btn => {
-          if (btn.dataset.subcuenca === scope) {
-            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm';
-          } else {
-            btn.className = 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 text-slate-200 hover:text-white';
-          }
+          btn.className = btn.dataset.subcuenca === scope
+            ? 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-colven-gold text-colven-navy shadow-sm'
+            : 'subcuenca-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 text-slate-200 hover:text-white';
         });
 
-        // Update KPI Cards
         renderKpiCards(scope);
         renderPdvsaKpiCards(scope);
 
-        // Update Lifting Chart visibility
         liftingChart.data.datasets[0].hidden = (scope === 'apure');
         liftingChart.data.datasets[1].hidden = (scope === 'barinas');
         liftingChart.data.datasets[2].hidden = (scope !== 'consolidado');
@@ -1696,222 +1225,152 @@
         liftingChart.data.datasets[4].hidden = (scope === 'barinas');
         liftingChart.update();
 
-        // Update CAPEX Chart visibility
         capexChart.data.datasets[0].hidden = (scope === 'apure');
         capexChart.data.datasets[1].hidden = (scope === 'barinas');
         capexChart.data.datasets[2].hidden = (scope !== 'consolidado');
         capexChart.update();
 
-        // Sync Breakeven Chart tab when specific subcuenca is selected
-        if (scope === 'barinas' || scope === 'apure') {
-          updateBreakevenSubcuenca(scope);
-        }
+        if (scope === 'barinas' || scope === 'apure') updateBreakevenSubcuenca(scope);
 
-        // Update Prices Chart visibility
         pricesChart.data.datasets[0].hidden = (scope === 'apure');
         pricesChart.data.datasets[1].hidden = (scope === 'barinas');
         pricesChart.update();
 
-        // Update Facturación PDVSA Chart & Cobranza Table
         facturacionChart.data.datasets[0].hidden = (scope === 'apure');
         facturacionChart.data.datasets[1].hidden = (scope === 'barinas');
         facturacionChart.data.datasets[2].hidden = (scope !== 'consolidado');
         facturacionChart.update();
+
         renderCobranzaTable();
       }
 
-      // =========================================================================
-      // 5. MONTHLY EXECUTIVE TABLE & CSV EXPORT
-      // =========================================================================
-      function formatInt(n) {
-        return n.toLocaleString('en-US');
-      }
-
-      function formatCurrency(n) {
-        return '$' + n.toFixed(2);
-      }
-
-      function formatMargin(n) {
-        const sign = n >= 0 ? '+' : '-';
-        return `${sign}$${Math.abs(n).toFixed(2)}`;
-      }
-
-      function buildTableRows() {
-        const tbody = document.getElementById('kpiTableBody');
-        const rows = [];
-
-        for (let i = 0; i < MONTHS_10.length; i++) {
-          // Index offset of +3 for 13-month arrays (Oct 25, Nov 25, Dic 25 precede Ene 26)
-          const idx13 = i + 3;
-          const mes = MONTHS_10[i];
-          const prodB = PRODUCTION_10.barinas[i];
-          const prodA = PRODUCTION_10.apure[i];
-          const liftB = LIFTING_DATA.barinas[idx13];
-          const liftA = LIFTING_DATA.apure[idx13];
-          const capB  = CAPEX_DATA.barinas[idx13];
-          const capA  = CAPEX_DATA.apure[idx13];
-          const precB = PRICES_10.barinas[i];
-          const precA = PRICES_10.apure[i];
-          const peB   = BREAKEVEN_10.barinas[i];
-          const peA   = BREAKEVEN_10.apure[i];
-          const marB  = precB - peB;
-          const marA  = precA - peA;
-
-          const isOct = i === MONTHS_10.length - 1;
-          const rowBg = isOct ? 'bg-amber-50/70 font-semibold' : 'even:bg-slate-50/40 hover:bg-slate-100/60';
-          const stickyBg = isOct ? 'bg-amber-50 border-l-[3px] border-l-colven-gold' : 'bg-white';
-
-          const marBClass = marB >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
-          const marAClass = marA >= 0 ? 'text-colven-emerald bg-emerald-50/60 font-semibold' : 'text-colven-crimson bg-red-50/60 font-semibold';
-
-          rows.push(`
-            <tr class="${rowBg} transition-colors">
-              <td class="sticky left-0 z-[5] ${stickyBg} px-4 py-3 text-left font-semibold text-colven-navy whitespace-nowrap border-r border-slate-100">
-                ${mes}${isOct ? ' <span class="ml-1.5 inline-block rounded-md bg-colven-gold/25 border border-colven-gold/40 px-1.5 py-0.5 text-[10px] font-bold text-colven-navy">VAL</span>' : ''}
-              </td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatInt(prodB)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatInt(prodA)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800">${formatCurrency(liftB)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-800 border-r border-slate-100">${formatCurrency(liftA)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(capB)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(capA)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy">${formatCurrency(precB)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums font-medium text-colven-navy border-r border-slate-100">${formatCurrency(precA)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700">${formatCurrency(peB)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums text-slate-700 border-r border-slate-100">${formatCurrency(peA)}</td>
-              <td class="px-3.5 py-3 text-right tabular-nums ${marBClass}">${formatMargin(marB)}</td>
-              <td class="px-4 py-3 text-right tabular-nums ${marAClass}">${formatMargin(marA)}</td>
-            </tr>
-          `);
-        }
-
-        tbody.innerHTML = rows.join('');
-      }
-
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toastMessage').textContent = msg;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 3000);
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Archivo descargado: ${filename}`);
       }
 
       function exportTableToCsv() {
-        try {
-          const headers = [
-            'Mes',
-            'Prod. Barinas (bbl)',
-            'Prod. Apure (bbl)',
-            'Lifting Barinas ($/bbl)',
-            'Lifting Apure ($/bbl)',
-            'CAPEX Barinas ($/bbl)',
-            'CAPEX Apure ($/bbl)',
-            'Precio Barinas ($/bbl)',
-            'Precio Apure ($/bbl)',
-            'P.E. Barinas ($/bbl)',
-            'P.E. Apure ($/bbl)',
-            'Margen Barinas ($/bbl)',
-            'Margen Apure ($/bbl)'
-          ];
+        const headers = ['Mes','Prod. Barinas (bbl)','Prod. Apure (bbl)','Lifting Barinas ($/bbl)','Lifting Apure ($/bbl)','CAPEX Barinas ($/bbl)','CAPEX Apure ($/bbl)','Precio Barinas ($/bbl)','Precio Apure ($/bbl)','P.E. Barinas ($/bbl)','P.E. Apure ($/bbl)','Margen Barinas ($/bbl)','Margen Apure ($/bbl)','Facturado Barinas (US$)','Facturado Apure (US$)'];
+        const lines = [headers.join(',')];
+        BILLING_MONTHS.forEach(r => {
+          lines.push([
+            r.label, r.barinas.produccion_bbl, r.apure.produccion_bbl,
+            r.barinas.lifting_bbl.toFixed(2), r.apure.lifting_bbl.toFixed(2),
+            r.barinas.capex_bbl.toFixed(2), r.apure.capex_bbl.toFixed(2),
+            r.barinas.precio_bbl.toFixed(2), r.apure.precio_bbl.toFixed(2),
+            r.barinas.pe_bbl.toFixed(2), r.apure.pe_bbl.toFixed(2),
+            (r.barinas.precio_bbl - r.barinas.pe_bbl).toFixed(2),
+            (r.apure.precio_bbl - r.apure.pe_bbl).toFixed(2),
+            (r.barinas.facturado_usd || 0).toFixed(2),
+            (r.apure.facturado_usd || 0).toFixed(2),
+          ].join(','));
+        });
+        downloadFile('\uFEFF' + lines.join('\n'), 'COLVEN_KPIs_Economicos.csv', 'text/csv;charset=utf-8;');
+      }
 
-          const lines = [headers.join(',')];
+      function exportCobranzaCsv() {
+        const headers = ['Factura','Subcuenca','Mes Producción','Emisión','Facturado (US$)','Cobrado BCV (US$)','Saldo Pendiente (US$)','Días desde Emisión','Estado'];
+        const lines = [headers.join(',')];
+        DATA.cobranza_facturas.slice().sort((a, b) => b.saldo - a.saldo).forEach(r => {
+          lines.push([r.factura, r.subcuenca, r.mes, r.emision, r.monto.toFixed(2), r.cobrado.toFixed(2), r.saldo.toFixed(2), r.estado === 'Pagada' ? '' : r.dias, r.estado].join(','));
+        });
+        downloadFile('\uFEFF' + lines.join('\n'), 'COLVEN_Facturacion_Cobranza_PDVSA.csv', 'text/csv;charset=utf-8;');
+      }
 
-          for (let i = 0; i < MONTHS_10.length; i++) {
-            const idx13 = i + 3;
-            const marB = (PRICES_10.barinas[i] - BREAKEVEN_10.barinas[i]).toFixed(2);
-            const marA = (PRICES_10.apure[i] - BREAKEVEN_10.apure[i]).toFixed(2);
-
-            const row = [
-              MONTHS_10[i],
-              PRODUCTION_10.barinas[i],
-              PRODUCTION_10.apure[i],
-              LIFTING_DATA.barinas[idx13].toFixed(2),
-              LIFTING_DATA.apure[idx13].toFixed(2),
-              CAPEX_DATA.barinas[idx13].toFixed(2),
-              CAPEX_DATA.apure[idx13].toFixed(2),
-              PRICES_10.barinas[i].toFixed(2),
-              PRICES_10.apure[i].toFixed(2),
-              BREAKEVEN_10.barinas[i].toFixed(2),
-              BREAKEVEN_10.apure[i].toFixed(2),
-              marB,
-              marA
-            ];
-            lines.push(row.join(','));
-          }
-
-          // UTF-8 BOM for clean Excel compatibility in Spanish
-          const csvContent = '\uFEFF' + lines.join('\n');
-          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.setAttribute('href', url);
-          link.setAttribute('download', 'COLVEN_KPIs_Economicos_Ene_Oct_2026.csv');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-
-          showToast('Archivo CSV descargado: COLVEN_KPIs_Economicos_Ene_Oct_2026.csv');
-        } catch (err) {
-          console.error('Error exportando CSV:', err);
-          showToast('No se pudo exportar el archivo CSV.');
-        }
+      function exportDataJson() {
+        downloadFile(JSON.stringify(DATA, null, 2), 'COLVEN_KPI_data.json', 'application/json;charset=utf-8;');
       }
 
       // =========================================================================
-      // 6. EVENT LISTENERS & BOOTSTRAP
+      // 7. BOOTSTRAP & DATA LOADING
       // =========================================================================
-      document.addEventListener('DOMContentLoaded', () => {
-        renderKpiCards('consolidado');
-        renderPdvsaKpiCards('consolidado');
-        initLiftingChart();
-        initCapexChart();
-        initBreakevenChart();
-        initPricesChart();
-        initFacturacionChart();
-        initFxLossChart();
+      function mountDashboard(data) {
+        DATA = data;
+        BILLING_MONTHS = DATA.meses.filter(r => r.barinas.precio_bbl != null && r.apure.precio_bbl != null);
+        document.getElementById('loadErrorBanner').classList.add('hidden');
+        renderMeta();
+        renderKpiCards(currentScope);
+        renderPdvsaKpiCards(currentScope);
+        initAllCharts();
         renderCobranzaTable();
         buildTableRows();
+        if (currentScope !== 'consolidado') applyGlobalScope(currentScope);
+      }
 
-        // Top Subcuenca Selector Pills
+      async function loadData() {
+        const embedded = document.getElementById('embedded-kpi-data');
+        if (embedded && embedded.textContent.trim()) {
+          try {
+            mountDashboard(JSON.parse(embedded.textContent));
+            return;
+          } catch (e) {
+            console.error('Error parseando datos embebidos:', e);
+          }
+        }
+        try {
+          const res = await fetch('./data.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          mountDashboard(json);
+        } catch (err) {
+          console.error('Error cargando data.json:', err);
+          document.getElementById('loadErrorBanner').classList.remove('hidden');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.subcuenca-btn').forEach(btn => {
-          btn.addEventListener('click', () => applyGlobalScope(btn.dataset.subcuenca));
+          btn.addEventListener('click', () => { if (DATA) applyGlobalScope(btn.dataset.subcuenca); });
         });
-
-        // Local Breakeven Chart Tabs
-        document.getElementById('peTabBarinas').addEventListener('click', () => updateBreakevenSubcuenca('barinas'));
-        document.getElementById('peTabApure').addEventListener('click', () => updateBreakevenSubcuenca('apure'));
-
-        // Cobranza Status Filter Pills
+        document.getElementById('peTabBarinas').addEventListener('click', () => { if (DATA) updateBreakevenSubcuenca('barinas'); });
+        document.getElementById('peTabApure').addEventListener('click', () => { if (DATA) updateBreakevenSubcuenca('apure'); });
         document.querySelectorAll('.cob-filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (!DATA) return;
             currentCobranzaEstado = btn.dataset.estado;
             document.querySelectorAll('.cob-filter-btn').forEach(b => {
-              if (b.dataset.estado === currentCobranzaEstado) {
-                b.className = 'cob-filter-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all bg-colven-navy text-white shadow-sm';
-              } else {
-                b.className = 'cob-filter-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all text-slate-600 hover:text-colven-navy';
-              }
+              b.className = b.dataset.estado === currentCobranzaEstado
+                ? 'cob-filter-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all bg-colven-navy text-white shadow-sm'
+                : 'cob-filter-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all text-slate-600 hover:text-colven-navy';
             });
             renderCobranzaTable();
           });
         });
-
-        // Toggle International PLATTS Markers
         document.getElementById('togglePlatts').addEventListener('change', (e) => {
           showPlattsMarkers = e.target.checked;
+          if (!pricesChart) return;
           pricesChart.data.datasets[2].hidden = !showPlattsMarkers;
           pricesChart.data.datasets[3].hidden = !showPlattsMarkers;
           pricesChart.data.datasets[4].hidden = !showPlattsMarkers;
           pricesChart.update();
         });
+        document.getElementById('exportCsvBtn').addEventListener('click', () => { if (DATA) exportTableToCsv(); });
+        document.getElementById('exportCobranzaCsvBtn').addEventListener('click', () => { if (DATA) exportCobranzaCsv(); });
+        document.getElementById('exportJsonBtn').addEventListener('click', () => { if (DATA) exportDataJson(); });
+        document.getElementById('manualJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              mountDashboard(JSON.parse(reader.result));
+              showToast('data.json cargado correctamente.');
+            } catch (err) {
+              showToast('El archivo JSON no es válido.');
+            }
+          };
+          reader.readAsText(file);
+        });
 
-        // Export CSV Buttons
-        document.getElementById('exportCsvBtn').addEventListener('click', exportTableToCsv);
-        document.getElementById('exportCobranzaCsvBtn').addEventListener('click', exportCobranzaCsv);
+        loadData();
       });
     })();
   </script>
