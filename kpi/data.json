@@ -16,7 +16,9 @@
     "nota_capex_apure": "Equipos BES + Lubricador",
     "nota_platts": "36/36 marcadores Ene–Sep verificados vs. PLATTS (Dif. $0.00)",
     "ref_pdvsa_barinas": 11.03,
-    "ref_pdvsa_apure": 8.68
+    "ref_pdvsa_apure": 8.68,
+    "cierre_tesoreria": "Noviembre 2026",
+    "direccion_oficina": "Edificio Centro Financiero Madrid, Calle Madrid, entre Mucuchíes y la Trinidad, Oficina 1415 · Caracas, Venezuela"
   },
   "meses": [
     {
@@ -200,5 +202,132 @@
     { "fecha": "2026-10-02", "label": "02/10", "tasa_bcv": 866.56, "usd_bcv": 999989.76,  "tasa_final": 978.00,  "usd_final": 886044.10,  "perdida_usd": 113945.66, "perdida_pct": 11.4 },
     { "fecha": "2026-10-16", "label": "16/10", "tasa_bcv": 880.12, "usd_bcv": 1000007.66, "tasa_final": 1008.00, "usd_final": 873141.61,  "perdida_usd": 126866.05, "perdida_pct": 12.7 },
     { "fecha": "2026-10-30", "label": "30/10", "tasa_bcv": 889.26, "usd_bcv": 1500040.70, "tasa_final": 1013.00, "usd_final": 1316807.69, "perdida_usd": 183233.01, "perdida_pct": 12.2 }
-  ]
+  ],
+  "upstream_resumen": {
+    "barinas": {
+      "base_bpd": 4400,
+      "prod_oct_bpd": 4789,
+      "avg13_lifting": 9.21,
+      "margen_normalizado": -4.18
+    },
+    "apure": {
+      "base_bpd": 3700,
+      "prod_oct_bpd": 6390,
+      "avg13_lifting": 13.75,
+      "sobrecosto_13m_usd": 9960000
+    }
+  },
+  "tesoreria": {
+    "cierre": "Noviembre 2026",
+    "flujo_mensual": [
+      { "mes": "Ago 25", "pdvsa": 0,          "acc": 98009.82,   "ash": 35000.82,  "opex": 0,          "admin": 43902.21,   "fx": 0 },
+      { "mes": "Sep 25", "pdvsa": 0,          "acc": 571456.21,  "ash": 16000.00,  "opex": 0,          "admin": 82589.30,   "fx": 0 },
+      { "mes": "Oct 25", "pdvsa": 0,          "acc": 1813608.49, "ash": 49928.20,  "opex": 496155.99,  "admin": 56151.10,   "fx": 0 },
+      { "mes": "Nov 25", "pdvsa": 0,          "acc": 857500.00,  "ash": 0,         "opex": 2981593.52, "admin": 208063.89,  "fx": 0 },
+      { "mes": "Dic 25", "pdvsa": 0,          "acc": 2248991.56, "ash": 5000.00,   "opex": 1015861.92, "admin": 1044352.12, "fx": 0 },
+      { "mes": "Ene 26", "pdvsa": 0,          "acc": 1050000.00, "ash": 0,         "opex": 1970640.32, "admin": 138995.87,  "fx": 0 },
+      { "mes": "Feb 26", "pdvsa": 0,          "acc": 3997242.00, "ash": 0,         "opex": 3161975.71, "admin": 191042.91,  "fx": 0 },
+      { "mes": "Mar 26", "pdvsa": 0,          "acc": 2950000.00, "ash": 0,         "opex": 3268940.39, "admin": 129894.40,  "fx": 0 },
+      { "mes": "Abr 26", "pdvsa": 0,          "acc": 3668575.24, "ash": 72569.10,  "opex": 3311089.25, "admin": 171997.77,  "fx": 0 },
+      { "mes": "May 26", "pdvsa": 0,          "acc": 5561302.00, "ash": 26402.80,  "opex": 6823773.67, "admin": 124678.74,  "fx": 0 },
+      { "mes": "Jun 26", "pdvsa": 5999998.75, "acc": 673400.00,  "ash": 0,         "opex": 4155829.14, "admin": 452858.10,  "fx": 1442670.01 },
+      { "mes": "Jul 26", "pdvsa": 5007446.11, "acc": 5000.00,    "ash": 0,         "opex": 3239945.89, "admin": 627108.89,  "fx": 784608.85 },
+      { "mes": "Ago 26", "pdvsa": 5500001.26, "acc": 1005000.00, "ash": 85068.99,  "opex": 5886741.83, "admin": 72909.01,   "fx": 758434.45 },
+      { "mes": "Sep 26", "pdvsa": 1000000.19, "acc": 5000.00,    "ash": 394370.89, "opex": 1080714.00, "admin": 228860.26,  "fx": 173512.10 },
+      { "mes": "Oct 26", "pdvsa": 4499999.77, "acc": 5000.00,    "ash": 178576.42, "opex": 2264291.08, "admin": 481671.59,  "fx": 548349.63 },
+      { "mes": "Nov 26", "pdvsa": 6000007.66, "acc": 700000.00,  "ash": 0,         "opex": 3992836.84, "admin": 525347.51,  "fx": 972428.02 }
+    ],
+    "fx_mensual": [
+      { "mes": "Jun 26", "bcv": 5999998.75, "bdv": 5952201.30, "timing": 47797.46, "spread": 1394872.56, "total": 1442670.01, "pct": 24.04 },
+      { "mes": "Jul 26", "bcv": 5007446.11, "bdv": 4953508.92, "timing": 53937.19, "spread": 730671.65,  "total": 784608.85,  "pct": 15.67 },
+      { "mes": "Ago 26", "bcv": 5500001.26, "bdv": 5492679.64, "timing": 7321.62,  "spread": 751112.82,  "total": 758434.45,  "pct": 13.79 },
+      { "mes": "Sep 26", "bcv": 1000000.19, "bdv": 992175.72,  "timing": 7824.46,  "spread": 165687.64,  "total": 173512.10,  "pct": 17.35 },
+      { "mes": "Oct 26", "bcv": 4499999.77, "bdv": 4500034.39, "timing": -34.62,   "spread": 548384.26,  "total": 548349.63,  "pct": 12.19 },
+      { "mes": "Nov 26", "bcv": 6000007.66, "bdv": 5998261.52, "timing": 1746.13,  "spread": 970681.88,  "total": 972428.02,  "pct": 16.21 }
+    ],
+    "conciliacion_caja": {
+      "fecha": "02/12/2026",
+      "saldo_teorico": 1169640.00,
+      "crixto": 695000.00,
+      "efectivo": 2022.00,
+      "pendiente_30nov": 321000.00,
+      "brecha": 151618.00
+    },
+    "admin_desglose": [
+      { "cat": "Labor / nómina",    "val": 225828.96, "pct": 43.0, "color": "#15224A" },
+      { "cat": "Seguros y fianzas", "val": 106136.90, "pct": 20.2, "color": "#C9A227" },
+      { "cat": "Asesorías",         "val": 67823.40,  "pct": 12.9, "color": "#2B4278" },
+      { "cat": "Otros conceptos",   "val": 44945.36,  "pct": 8.6,  "color": "#0F766E" },
+      { "cat": "Logística",         "val": 33907.26,  "pct": 6.5,  "color": "#64748B" },
+      { "cat": "Comisiones",        "val": 27983.52,  "pct": 5.3,  "color": "#D97706" },
+      { "cat": "Informática",       "val": 18722.10,  "pct": 3.6,  "color": "#94A3B8" }
+    ],
+    "opex_desglose": [
+      { "cat": "Mantenimiento",   "val": 2636702.89, "pct": 58.1 },
+      { "cat": "Equipos",         "val": 1103205.02, "pct": 24.3 },
+      { "cat": "Servicios",       "val": 527667.87,  "pct": 11.6 },
+      { "cat": "Logística",       "val": 160660.72,  "pct": 3.5  },
+      { "cat": "Alquileres",      "val": 50816.31,   "pct": 1.1  },
+      { "cat": "Otros conceptos", "val": 32380.07,   "pct": 0.7  },
+      { "cat": "Labor / nómina",  "val": 26239.21,   "pct": 0.6  }
+    ],
+    "cxp_proveedores": [
+      { "name": "TOP DRIVE, S.A.",         "val": 1069222.80, "extra": false },
+      { "name": "SERVICIOS GAMONTY, C.A.", "val": 550008.55,  "extra": false },
+      { "name": "TAMORCA, C.A.",           "val": 382366.08,  "extra": false },
+      { "name": "SELECTRIX BARINAS C.A.",  "val": 335269.23,  "extra": false },
+      { "name": "NEW TECH ALS, C.A.",      "val": 311972.07,  "extra": false },
+      { "name": "D&P, C.A.",               "val": 173798.00,  "extra": false },
+      { "name": "Otros proveedores",       "val": 934570.25,  "extra": false }
+    ],
+    "cxp_no_provisionados": [
+      { "name": "Valuación sin firma (Oper.)", "val": 2850000.00, "extra": true },
+      { "name": "Lote pendiente 30 Nov",       "val": 321000.00,  "extra": true }
+    ],
+    "anticipos_favor": {
+      "total": 2735403,
+      "contratos": 2000000,
+      "ods_odc": 735403
+    },
+    "alertas_conciliacion": [
+      {
+        "severidad": "crimson",
+        "etiqueta": "Urgente · OPEX Nov",
+        "monto_label": "USD 544.835",
+        "titulo": "Discrepancia Lám. 06 vs. 08",
+        "detalle": "Histórico reporta USD 3,99 MM vs. presupuesto ejecutado USD 4,54 MM."
+      },
+      {
+        "severidad": "crimson",
+        "etiqueta": "Urgente · Tesorería",
+        "monto_label": "USD 151.618",
+        "titulo": "Descuadre de Caja Teórica",
+        "detalle": "Diferencia entre USD 1,17 MM teóricos y USD 1,02 MM en fondos + 30 Nov."
+      },
+      {
+        "severidad": "amber",
+        "etiqueta": "Alta · Cambiario",
+        "monto_label": "USD 62.000",
+        "titulo": "Desfase BCV–BDV por Abono",
+        "detalle": "Lám. 07 totaliza USD 118,6K vs. ~USD 180,6K en minuta (pagos Bancamiga)."
+      },
+      {
+        "severidad": "amber",
+        "etiqueta": "Alta · Pasivos",
+        "monto_label": "USD 2,85 MM",
+        "titulo": "Valuación Ejecutada sin Firma",
+        "detalle": "Obra de campo (Diego Moyano) pendiente de provisión contable junto a 2Q Nov."
+      }
+    ],
+    "benchmarks_admin": {
+      "parex": 7.5,
+      "ecopetrol": 4.5
+    }
+  },
+  "simulador_base": {
+    "pdvsa_anual": 72000091.92,
+    "fx_base_pct": 16.2071,
+    "ejecucion_anual": 60756235.08,
+    "admin_base_pct": 10.3762
+  }
 }
